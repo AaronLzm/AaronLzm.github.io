@@ -3,7 +3,6 @@ date: 2025-09-17 11:19:05
 title: Chapter 15
 category: Causal inference
 tags: [Chapter 15,What-if book reading notes]
-
 ---
 ### 总结：Chapter 15 - Outcome Regression and Propensity Scores  
 **英文总结**  

@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: RL的主要结构种类
 category: Machine Learning
-tags: [Machine Learning,reinforcement learning]
-
+tags: [reinforcement learning]
 ---
 好的，这是一个非常核心的问题。强化学习（RL）的算法世界看似纷繁复杂，但它们大多可以根据几个关键的维度进行划分和理解。
 

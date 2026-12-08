@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: How PPO improved on mode collapsing
 category: Machine Learning
-tags: [Machine Learning,actor-critic]
-
+tags: [actor-critic]
 ---
 非常好，这个问题直击了PPO算法设计的精髓。PPO通过其核心机制**间接地、但非常有效地**应对了策略上的“模式坍塌”（即过早收敛到局部最优）。
 

@@ -2,8 +2,6 @@
 date: 2025-09-17 11:19:05
 title: BART - Bayesian Additive Regression Trees
 category: Causal inference
-tags: [Causal inference,posts]
-
 ---
 
 让我们分步拆解**贝叶斯加性回归树（BART, Bayesian Additive Regression Trees）**的核心机制与应用逻辑。以下解释将结合技术原理、数学表达和实际案例，尽可能还原其本质。

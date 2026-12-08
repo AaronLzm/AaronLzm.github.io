@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_8
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第8章“选择偏倚”的内容。本章详细讨论了选择偏倚的定义、结构、示例、与混杂的区别、调整方法以及特殊情况。以下将严格按照章节结构提炼技术重点和细节要点，并确保不遗漏任何重要细节。数学公式将使用LaTeX格式。

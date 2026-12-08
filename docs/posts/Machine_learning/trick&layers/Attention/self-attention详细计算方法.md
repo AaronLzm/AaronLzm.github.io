@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: self-attention详细计算方法
 category: Machine Learning
-tags: [Machine Learning,Attention]
-
+tags: [Attention]
 ---
 好的，我们来详细拆解一下 Self-Attention 的计算过程。虽然它的公式和普通注意力一样，但因为它所有输入都来自同一序列，所以理解其计算流程更能体会其精髓。
 

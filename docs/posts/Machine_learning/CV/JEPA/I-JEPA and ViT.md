@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: I-JEPA and ViT
 category: Machine Learning
-tags: [Machine Learning,JEPA]
-
+tags: [JEPA]
 ---
 ## I-JEPA 深入解析：它不仅是ViT，更是一种创新的自监督学习框架
 

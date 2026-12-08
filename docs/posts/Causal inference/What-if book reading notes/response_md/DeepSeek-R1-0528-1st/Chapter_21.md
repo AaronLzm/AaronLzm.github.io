@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_21
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 21: G-METHODS FOR TIME-VARYING TREATMENTS from the provided text. The chapter addresses the problem of bias in traditional methods for time-varying treatments due to treatment-confounder feedback and introduces g-methods (g-formula, IP weighting, g-estimation, and doubly-robust generalizations) as solutions. The chapter uses a sequentially randomized experiment dataset (Table 21.1) to demonstrate that g-methods yield the correct null effect estimate when traditional methods fail.

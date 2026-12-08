@@ -3,7 +3,6 @@ date: 2025-09-17 11:19:05
 title: 正性假设(Positivity Assumption) 是什么？
 category: Causal inference
 tags: [Chapter 2,What-if book reading notes]
-
 ---
 **正性假设（Positivity Assumption）** 是因果推断中的核心假设之一，也称为 **重叠假设（Overlap Assumption）** 或 **共同支持假设（Common Support Assumption）**。其定义和重要性如下：
 

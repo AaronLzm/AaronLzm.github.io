@@ -2,8 +2,6 @@
 date: 2025-09-10 20:49:27
 title: Resources
 category: Machine Learning
-tags: [Machine Learning,machine_learning]
-
 ---
 # Useful resources
 

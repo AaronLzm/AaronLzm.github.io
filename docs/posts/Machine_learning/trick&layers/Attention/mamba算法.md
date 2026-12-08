@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: mamba算法
 category: Machine Learning
-tags: [Machine Learning,Attention]
-
+tags: [Attention]
 ---
 好的，我们来详细深入地讲解一下 Mamba 算法及其背后的数学公式。
 

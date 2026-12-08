@@ -3,7 +3,6 @@ date: 2025-09-17 11:19:05
 title: Chapter 16
 category: Causal inference
 tags: [Chapter 16,What-if book reading notes]
-
 ---
 ### Chapter 16: Instrumental Variable Estimation  
 **核心目标**：在存在未测量混杂时估计因果效应，通过工具变量（IV）绕过传统调整方法的需求。  

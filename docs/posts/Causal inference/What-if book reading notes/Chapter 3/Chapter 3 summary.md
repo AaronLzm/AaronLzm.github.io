@@ -3,7 +3,6 @@ date: 2025-09-17 11:19:05
 title: Chapter 3 summary
 category: Causal inference
 tags: [Chapter 3,What-if book reading notes]
-
 ---
 以下是 Chapter 3 "Observational Studies" 的核心内容总结，包含所有重点、Technical Points 和 Fine Points 的结论，严格使用 Markdown 的 LaTeX 公式格式。中英双语呈现：
 

@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_2
 category: Causal inference
-tags: [DeepSeek-R1-0528-2nd,response_md]
-
+tags: [DeepSeek-R1-0528-2nd]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 2 of the provided text. The chapter is titled "RANDOMIZED EXPERIMENTS" and includes several subsections: 2.1 Randomization, 2.2 Conditional randomization, 2.3 Standardization, and 2.4 Inverse probability weighting. We will follow the structure of the chapter and summarize each section accordingly.

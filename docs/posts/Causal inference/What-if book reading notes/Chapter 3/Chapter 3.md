@@ -3,7 +3,6 @@ date: 2025-09-17 11:19:05
 title: Chapter 3
 category: Causal inference
 tags: [Chapter 3,What-if book reading notes]
-
 ---
 ### Chapter 3 Summary: Observational Studies  
 This chapter focuses on causal inference from observational studies, contrasting them with randomized experiments. Key challenges include unmeasured confounding and the need for strong assumptions to estimate causal effects. The core framework involves emulating a *target trial* using observational data, relying on three **identifiability conditions**: exchangeability, positivity, and consistency. If these hold, methods like IP weighting or standardization can estimate causal effects. Below, I detail all main points, including conclusions from Technical Points (TP) and Fine Points (FP).

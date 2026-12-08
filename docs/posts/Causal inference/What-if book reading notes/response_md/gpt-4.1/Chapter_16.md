@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_16
 category: Causal inference
-tags: [gpt-4.1,response_md]
-
+tags: [gpt-4.1]
+article: false
+timeline: false
 ---
 # Chapter 16: Instrumental Variable Estimation  
 ## Summary, Technical Points, and Fine Points—中英文对照总结

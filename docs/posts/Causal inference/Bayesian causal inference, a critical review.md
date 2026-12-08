@@ -2,8 +2,6 @@
 date: 2025-09-17 11:19:05
 title: Bayesian causal inference, a critical review
 category: Causal inference
-tags: [Causal inference,posts]
-
 ---
 好的，我已经使用为您生成的最优化Prompt对提供的学术论文《Bayesian causal inference: a critical review》进行了深度阅读和分析。以下是根据您提供的网页内容，严格遵循Prompt的结构化框架生成的详细分析报告。
 

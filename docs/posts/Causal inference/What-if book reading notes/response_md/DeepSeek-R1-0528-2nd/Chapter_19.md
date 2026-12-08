@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_19
 category: Causal inference
-tags: [DeepSeek-R1-0528-2nd,response_md]
-
+tags: [DeepSeek-R1-0528-2nd]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理第19章“时变处理”的内容。本章介绍了时变处理的基本概念、处理策略、序贯随机实验、序贯可交换性以及时变混杂等重要主题。

@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_12
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 Hmm, the user has shared a detailed chapter excerpt on IP weighting and marginal structural models from "Causal Inference: What If". As a Nobel Prize-winning researcher and technical expert, I need to meticulously extract all technical points while preserving the original meaning. The chapter covers several key sections: causal question formulation, IP weight estimation, stabilized weights, marginal structural models for different treatment types, effect modification, and handling censoring.

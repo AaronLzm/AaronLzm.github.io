@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_13
 category: Causal inference
-tags: [gpt-4.1,response_md]
-
+tags: [gpt-4.1]
+article: false
+timeline: false
 ---
 # Chapter 13: Standardization and the Parametric G-Formula  
 **《因果推断 WHAT IF》第十三章：标准化与参数化g公式**  

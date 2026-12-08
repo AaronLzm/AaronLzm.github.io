@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: What is uncertainty in neural networks
 category: Machine Learning
-tags: [Machine Learning,Bayesian]
-
+tags: [Bayesian]
 ---
 #Bayes 
 

@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_9
 category: Causal inference
-tags: [DeepSeek-R1-0528,response_md]
-
+tags: [DeepSeek-R1-0528]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第9章的内容。本章标题为“MEASUREMENT BIAS AND 'NONCAUSAL' DIAGRAMS”。根据提供的文本，我们将按照章节结构逐步总结。由于图片内容无法直接解析，我们将基于文本描述和上下文进行总结，并在必要时标注图片信息。

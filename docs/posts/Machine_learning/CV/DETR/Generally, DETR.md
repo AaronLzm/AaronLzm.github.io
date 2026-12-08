@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: Generally, DETR
 category: Machine Learning
-tags: [Machine Learning,DETR]
-
+tags: [DETR]
 ---
 ### DETR算法：基于Transformer的端到端目标检测新范式
 

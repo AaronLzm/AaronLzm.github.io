@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: Regularization for Deep Learning
 category: Machine Learning
-tags: [Machine Learning,mathematics]
-
+tags: [mathematics]
 ---
 这是一个非常棒的问题，它触及了传统机器学习与深度学习之间核心思想的传承。
 

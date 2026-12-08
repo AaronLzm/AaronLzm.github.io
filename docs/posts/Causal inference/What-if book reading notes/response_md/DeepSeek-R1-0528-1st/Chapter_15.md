@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_15
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第15章的内容。这一章主要讨论了结果回归（Outcome Regression）和倾向评分（Propensity Scores）方法。我将按照章节结构提炼技术重点和细节要点，并确保不遗漏任何重要细节。数学公式会使用LaTeX格式。

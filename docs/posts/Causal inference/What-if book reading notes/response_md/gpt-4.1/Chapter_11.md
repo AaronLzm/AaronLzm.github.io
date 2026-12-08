@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_11
 category: Causal inference
-tags: [gpt-4.1,response_md]
-
+tags: [gpt-4.1]
+article: false
+timeline: false
 ---
 # Chapter 11: WHY MODEL? - Summary and Key Points  
 ## 《因果推断：What If》第11章“为何建模？”中英文要点总结与技术要点

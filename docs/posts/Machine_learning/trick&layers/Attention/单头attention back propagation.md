@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: 单头attention back propagation
 category: Machine Learning
-tags: [Machine Learning,Attention]
-
+tags: [Attention]
 ---
 非常好的问题！理解注意力机制的反向传播是理解其如何学习的关键。注意力机制最优雅的地方在于它**完全是可微的**，这意味着我们可以通过标准的反向传播算法来学习其中的参数。
 

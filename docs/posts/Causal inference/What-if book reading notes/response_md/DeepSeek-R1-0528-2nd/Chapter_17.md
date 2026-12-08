@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_17
 category: Causal inference
-tags: [DeepSeek-R1-0528-2nd,response_md]
-
+tags: [DeepSeek-R1-0528-2nd]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 17: Causal Survival Analysis from the provided text. The chapter introduces survival analysis in the context of causal inference, focusing on time-to-event outcomes with administrative censoring. The chapter is structured into several subsections: 17.1 Hazards and risks, 17.2 From hazards to risks, 17.3 Why censoring matters, 17.4 IP weighting of marginal structural models, 17.5 The parametric g-formula, and 17.6 G-estimation of structural nested models.

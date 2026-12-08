@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: RMSNorm为什么有效
 category: Machine Learning
-tags: [Machine Learning,tricks]
-
+tags: [tricks]
 ---
 好的，这是一个非常深入且重要的问题。RMSNorm（Root Mean Square Normalization）是深度学习模型中一种重要的**归一化技术**，我们可以将其理解为对更著名的**LayerNorm（层归一化）** 的一个简化且高效的改进版本。
 

@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: multi head attention
 category: Machine Learning
-tags: [Machine Learning,Attention]
-
+tags: [Attention]
 ---
 ### 多头注意力（Multi-Head Attention）数学详解
 

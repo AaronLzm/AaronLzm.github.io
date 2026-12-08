@@ -2,8 +2,7 @@
 date: 2025-09-11 16:03:52
 title: What does the U-net do in diffusion models?
 category: Machine Learning
-tags: [Machine Learning,diffusers]
-
+tags: [diffusers]
 ---
 
 At its core, the U-Net in a diffusion model acts as the engine of the reverse diffusion process. In simple terms, diffusion models work by first progressively adding noise to an image until it becomes pure noise (the forward process) and then learning to reverse this process to generate a new image from random noise (the reverse process). The U-Net is the neural network trained to perform this reversal, step by step.

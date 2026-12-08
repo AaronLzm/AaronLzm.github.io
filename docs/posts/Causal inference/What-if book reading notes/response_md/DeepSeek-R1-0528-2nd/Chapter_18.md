@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_18
 category: Causal inference
-tags: [DeepSeek-R1-0528-2nd,response_md]
-
+tags: [DeepSeek-R1-0528-2nd]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 18: "VARIABLE SELECTION AND HIGH-DIMENSIONAL DATA" from the provided text.

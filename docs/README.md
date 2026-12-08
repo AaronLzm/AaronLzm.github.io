@@ -5,7 +5,7 @@ layout: Blog
 icon: house
 title: Home
 heroImage: #https://avatars.githubusercontent.com/u/13514693?s=400&u=c9045dcc8b2f95cdb2be77dbec13b54ce2ec8e43&v=4
-heroText: Zhimou "Aaron" Li's blog
+heroText: Zhimou “Aaron” Li's blog
 tagline: <span id="typed_tag0"></span>
 heroFullScreen: true
 bgImage: /assets/images/IMG_0976.jpg
@@ -40,8 +40,6 @@ footer: <p><a href="mailto:lzm_aaron@outlook.com">Mind to drop me a mail?</a></p
 #    name: custom item
 #    desc: Detailed description of this custom item
 #    link: https://link.to.your.friend
-
-
 ---
 <script setup>
 // you cannot use custom component in Frontmatter I guess.

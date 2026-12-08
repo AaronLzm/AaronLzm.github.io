@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_20
 category: Causal inference
-tags: [DeepSeek-R1-0528-2nd,response_md]
-
+tags: [DeepSeek-R1-0528-2nd]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第20章的内容。本章标题为“TREATMENT-CONFOUNDER FEEDBACK”。根据提供的文本，我们将按照章节结构逐步总结，提炼技术重点和细节要点。

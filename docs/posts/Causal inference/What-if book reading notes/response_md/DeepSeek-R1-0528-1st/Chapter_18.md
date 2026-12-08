@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_18
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第18章“变量选择与高维数据”的内容。本章讨论了在因果推断中如何选择调整变量的问题，强调了因果推断与预测分析在变量选择上的不同标准，并介绍了高维数据下的因果推断方法。

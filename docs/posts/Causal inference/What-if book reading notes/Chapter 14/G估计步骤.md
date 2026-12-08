@@ -3,7 +3,6 @@ date: 2025-09-17 11:19:05
 title: G估计步骤
 category: Causal inference
 tags: [Chapter 14,What-if book reading notes]
-
 ---
 要正确执行 g-估计（g-estimation）来估计结构嵌套模型（SNM）参数 $\boldsymbol{\beta} = (\beta_1, \boldsymbol{\beta_2}^\top)^\top$，需遵循以下步骤。以下是结合数学原理和 Python 实现的完整指南：
 

@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_7
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第7章“混杂”的内容。本章主要讨论混杂（confounding）的概念、结构、与可交换性的关系、后门准则、混杂调整方法等。由于用户要求提炼所有技术重点和细节要点，并得出清晰结论，同时保留技术术语的英文表述，我们将按章节结构进行总结。

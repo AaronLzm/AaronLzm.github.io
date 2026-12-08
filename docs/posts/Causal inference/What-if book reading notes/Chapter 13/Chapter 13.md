@@ -3,7 +3,6 @@ date: 2025-09-17 11:19:05
 title: Chapter 13
 category: Causal inference
 tags: [Chapter 13,What-if book reading notes]
-
 ---
 以下是第13章的核心内容总结，使用标准Markdown和LaTeX数学公式格式：
 

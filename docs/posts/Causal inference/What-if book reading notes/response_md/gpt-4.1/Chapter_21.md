@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_21
 category: Causal inference
-tags: [gpt-4.1,response_md]
-
+tags: [gpt-4.1]
+article: false
+timeline: false
 ---
 # Chapter 21: G-Methods for Time-Varying Treatments（时间变化处理的g方法）
 

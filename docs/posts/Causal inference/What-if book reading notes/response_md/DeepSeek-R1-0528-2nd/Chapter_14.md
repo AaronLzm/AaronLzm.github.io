@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_14
 category: Causal inference
-tags: [DeepSeek-R1-0528-2nd,response_md]
-
+tags: [DeepSeek-R1-0528-2nd]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 14 of the book "Causal Inference: What If" on G-estimation of Structural Nested Models. The chapter introduces g-estimation as a third method (after IP weighting and standardization) to estimate the average causal effect of smoking cessation on weight gain using the NHEFS data.

@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_11
 category: Causal inference
-tags: [DeepSeek-R1-0528-2nd,response_md]
-
+tags: [DeepSeek-R1-0528-2nd]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 11 "WHY MODEL?" from the provided text. The chapter has several sections: 11.1, 11.2, 11.3, 11.4, 11.5, and includes Fine Points and Technical Points.

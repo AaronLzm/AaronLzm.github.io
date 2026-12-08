@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_19
 category: Causal inference
-tags: [gpt-4.1,response_md]
-
+tags: [gpt-4.1]
+article: false
+timeline: false
 ---
 # Chapter 19: Time-Varying Treatments (《因果推断：What If》第19章 时间变化处理)
 

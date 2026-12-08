@@ -3,7 +3,6 @@ date: 2025-09-17 11:19:05
 title: 如何理解SNM中L的作用
 category: Causal inference
 tags: [Chapter 14,What-if book reading notes]
-
 ---
 在结构嵌套模型（structural nested models, SNMs）中，您给出的方程：
 

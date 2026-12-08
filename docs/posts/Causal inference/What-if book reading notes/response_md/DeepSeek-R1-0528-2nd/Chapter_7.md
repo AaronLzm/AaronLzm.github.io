@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_7
 category: Causal inference
-tags: [DeepSeek-R1-0528-2nd,response_md]
-
+tags: [DeepSeek-R1-0528-2nd]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第7章“混杂”的内容。本章主要讨论混杂（confounding）的概念、结构、调整方法以及相关的因果图表示。由于我们无法直接查看图片内容，我们将基于文本描述和上下文来总结技术重点和细节要点。

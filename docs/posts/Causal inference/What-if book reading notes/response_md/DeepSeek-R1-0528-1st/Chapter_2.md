@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_2
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 Hmm, I need to summarize Chapter 2 of "Causal Inference: What If" on Randomized Experiments. The user has shared extensive text from the chapter, including tables and mentions of images, and wants a thorough technical summary. 

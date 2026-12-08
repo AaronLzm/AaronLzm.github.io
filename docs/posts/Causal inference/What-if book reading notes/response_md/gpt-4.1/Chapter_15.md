@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_15
 category: Causal inference
-tags: [gpt-4.1,response_md]
-
+tags: [gpt-4.1]
+article: false
+timeline: false
 ---
 Below is a comprehensive, step-by-step summary of **Chapter 15: Outcome Regression and Propensity Scores** from “Causal Inference: What If”, with all major points, technical details, fine points, and **all formulas** included. 
 

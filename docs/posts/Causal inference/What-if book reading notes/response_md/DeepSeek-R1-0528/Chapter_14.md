@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_14
 category: Causal inference
-tags: [DeepSeek-R1-0528,response_md]
-
+tags: [DeepSeek-R1-0528]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 14: "G-ESTIMATION OF STRUCTURAL NESTED MODELS" from the provided text.

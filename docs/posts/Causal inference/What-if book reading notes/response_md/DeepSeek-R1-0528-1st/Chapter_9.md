@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_9
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第9章的内容。这一章主要讨论测量偏差（measurement bias）和“非因果”图（"noncausal" diagrams）。我们将按照章节结构逐步分析，提炼所有技术重点和细节要点，并确保不遗漏任何重要细节。同时，对于数学公式，我们将使用Markdown的LaTeX格式。

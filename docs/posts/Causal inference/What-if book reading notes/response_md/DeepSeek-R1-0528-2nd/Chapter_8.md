@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_8
 category: Causal inference
-tags: [DeepSeek-R1-0528-2nd,response_md]
-
+tags: [DeepSeek-R1-0528-2nd]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第8章“选择偏倚”的内容。本章内容较多，我们将按照章节结构逐步总结。由于无法解析图片内容，我们将基于文本描述和上下文来总结图表信息。

@@ -3,7 +3,6 @@ date: 2025-09-17 11:19:05
 title: Chapter 1 by o3 mini
 category: Causal inference
 tags: [Chapter 1,What-if book reading notes]
-
 ---
 下面给出本章节“因果推断 what if —— 因果效应的定义”的全部要点、中英文双语总结，所有结论都使用标准 LaTeX 数学公式格式书写。请仔细阅读以下内容：
 

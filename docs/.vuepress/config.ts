@@ -6,6 +6,12 @@ import theme from "./theme.js";
 export default defineUserConfig({
   base: "/",
 
+  head: [
+    ["link", { rel: "icon", href: "/favicon.ico" }],
+    ["link", { rel: "apple-touch-icon", href: "/assets/icon/apple-icon-152.png" }],
+    ["meta", { name: "theme-color", content: "#002fa7" }],
+  ],
+
   locales: {
     "/": {
       lang: "en-US",

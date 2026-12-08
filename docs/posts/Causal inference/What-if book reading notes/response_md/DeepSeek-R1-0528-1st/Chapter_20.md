@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_20
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第20章“治疗-混杂因素反馈”的内容。本章的核心是探讨在存在时间依赖性混杂因素且这些混杂因素受先前治疗影响时，传统调整方法（如分层、回归、匹配）为何会产生偏倚，并引入g-方法作为解决方案。

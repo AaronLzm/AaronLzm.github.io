@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_4
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第4章“效应修正”的内容。用户要求我们提炼所有技术重点和细节要点，使用中文总结但保留英文术语，并用LaTeX格式书写公式。我们需要严格遵循章节结构，避免主观臆断。

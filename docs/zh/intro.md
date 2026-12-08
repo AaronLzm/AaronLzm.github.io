@@ -2,9 +2,11 @@
 date: 2025-07-01 00:19:01
 icon: circle-info
 cover: /assets/images/cover3.jpg
+description: 云计算与机器学习工程师，5 年以上 Azure、Kubernetes 与机器学习工程经验。
+pageInfo: false
 ---
 
-# 李直谋(Aaron)
+# 李直谋 (Aaron)
 
 ✉️ [lzm_aaron@outlook.com](mailto:lzm_aaron@outlook.com) | 🌐 [aaronlzm.github.io](https://aaronlzm.github.io) | 💼 [领英主页](https://www.linkedin.com/in/zhimou-li)
 
@@ -22,8 +24,11 @@ cover: /assets/images/cover3.jpg
 
 ## 💼 工作经历  
 
+### **DevOps 工程师** | 字节跳动  
+*(2025.8 - 至今)*  
+
 ### **云解决方案工程师** | 微软  
-*(2020年至今)*  
+*(2020 - 2025.8)*  
 - **云服务优化**  
   - 成功解决900+例PaaS环境技术问题（涉及Azure函数/应用服务/容器应用/静态Web应用）  
   - .NET内存转储分析与开源项目调试  

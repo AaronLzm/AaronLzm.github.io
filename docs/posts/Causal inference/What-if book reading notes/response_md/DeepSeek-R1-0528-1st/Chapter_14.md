@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_14
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第14章的内容，主题是“结构嵌套模型的G估计”。我将严格按照要求，提炼所有技术重点和细节要点，保留数学公式的LaTeX格式，并使用中文总结，同时保留英文术语。

@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_17
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第17章“因果生存分析”的内容。本章主要讨论在存在行政删失（administrative censoring）的情况下，如何估计处理对事件发生时间的因果效应。以下是本章各子章节的核心内容总结，包括所有技术要点和细节要点，并保留关键术语的英文表述。

@@ -3,7 +3,6 @@ date: 2025-09-17 11:19:05
 title: Chapter 14 结构嵌套模型(structural nested models)
 category: Causal inference
 tags: [Chapter 14,What-if book reading notes]
-
 ---
 以下是《因果推断》第14章的核心内容总结，包含关键概念、公式、结论及思维导图框架：
 

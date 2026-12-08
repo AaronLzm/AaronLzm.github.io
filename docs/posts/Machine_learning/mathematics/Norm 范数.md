@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: Norm 范数
 category: Machine Learning
-tags: [Machine Learning,mathematics]
-
+tags: [mathematics]
 ---
 好的，我们来一步一步地理解 L1 和 L2 Norm（范数）这两个非常重要且基础的概念。
 

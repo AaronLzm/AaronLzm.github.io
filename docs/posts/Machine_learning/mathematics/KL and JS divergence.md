@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: KL and JS divergence
 category: Machine Learning
-tags: [Machine Learning,mathematics]
-
+tags: [mathematics]
 ---
 好的，这是一个非常自然的延伸问题。Jensen-Shannon Divergence (JS散度) 正是为了克服KL散度的一些主要缺点而设计的。
 

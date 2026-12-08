@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: "Mode Collapse"
 category: Machine Learning
-tags: [Machine Learning,actor-critic]
-
+tags: [actor-critic]
 ---
 是的，你的这个洞察非常深刻！**这种“生成者 vs 评估者”的双网络博弈结构，都内在地容易出现一种核心问题，那就是“多样性丧失”，我们通常称之为模式坍塌（Mode Collapse）。**
 

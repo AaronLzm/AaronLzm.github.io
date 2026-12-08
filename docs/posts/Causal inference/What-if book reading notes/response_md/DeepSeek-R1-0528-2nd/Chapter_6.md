@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_6
 category: Causal inference
-tags: [DeepSeek-R1-0528-2nd,response_md]
-
+tags: [DeepSeek-R1-0528-2nd]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 6 of the provided PDF. The chapter is titled "GRAPHICAL REPRESENTATION OF CAUSAL EFFECTS". We will follow the structure of the chapter, which includes several sections and technical points. Since the chapter is long, we break it down by the sections as they appear in the text.

@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_5
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第5章“交互作用”的内容。本章主要讨论两个或多个处理同时存在时的因果效应，以及如何定义和识别交互作用。我们将按照章节结构逐步提炼技术要点和细节，并确保不遗漏任何重要内容。

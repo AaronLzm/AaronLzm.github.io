@@ -3,7 +3,6 @@ date: 2025-09-17 11:19:05
 title: Chapter 2
 category: Causal inference
 tags: [Chapter 2,What-if book reading notes]
-
 ---
 以下是《随机化实验》一章的核心内容总结，涵盖所有重点概念及 Fine Points 的结论：
 

@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_11
 category: Causal inference
-tags: [DeepSeek-R1-0528,response_md]
-
+tags: [DeepSeek-R1-0528]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 11 of the book "Causal Inference: What If" by Hernán and Robins. The chapter is titled "Why Model?" and is divided into several sections. We will summarize each section step by step, extracting technical points and fine points as required.

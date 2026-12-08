@@ -15,7 +15,7 @@ export default hopeTheme({
     email:"lzm_aaron@outlook.com"
   },
 
-  logo: "https://avatars.githubusercontent.com/u/13514693?s=400&u=c9045dcc8b2f95cdb2be77dbec13b54ce2ec8e43&v=4",
+  logo: "/assets/images/avatar.jpg",
 
   repo: "AaronLzm/AaronLzm.github.io",
 
@@ -24,6 +24,8 @@ export default hopeTheme({
   blog: {
     timeline:"Revisiting the past - and learning something new.",
     medias: {
+      GitHub: "https://github.com/AaronLzm",
+      Linkedin: "https://www.linkedin.com/in/zhimou-li",
       Email: "mailto:lzm_aaron@outlook.com",
     },
   },
@@ -202,8 +204,8 @@ export default hopeTheme({
 
     copyright: {
       global: true,
-      disableCopy: true,
-      disableSelection: true,
+      disableCopy: false,
+      disableSelection: false,
     },
 
     components: {

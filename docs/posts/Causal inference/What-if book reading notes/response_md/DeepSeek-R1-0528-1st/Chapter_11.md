@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_11
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第11章的内容。这一章主要讨论为什么在数据分析中需要使用模型，特别是在因果推断中。我们将按照章节结构逐步提炼技术重点和细节要点，并确保不遗漏任何重要细节。数学公式将使用Markdown的LaTeX格式。

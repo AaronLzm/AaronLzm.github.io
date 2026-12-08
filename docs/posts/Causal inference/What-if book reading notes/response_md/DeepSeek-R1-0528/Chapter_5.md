@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_5
 category: Causal inference
-tags: [DeepSeek-R1-0528,response_md]
-
+tags: [DeepSeek-R1-0528]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 5: INTERACTION from the provided PDF content.

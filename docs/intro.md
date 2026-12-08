@@ -5,9 +5,11 @@ cover: /assets/images/stars.jpg
 star: true
 sticky: true
 title: Curriculum Vitae
+description: Cloud & ML engineer with 5+ years of experience in Azure, Kubernetes and machine learning.
+pageInfo: false
 ---
 
-<center><font size=6rem>Zhimou(Aaron) Li</font></center>
+<div class="cv-name">Zhimou “Aaron” Li</div>
 
 <p style="text-align: center;"> <a href="mailto:lzm_aaron@outlook.com">✉️ lzm_aaron@outlook.com</a> | <a href="https://aaronlzm.github.io">🌐 aaronlzm.github.io</a> | <a href="https://www.linkedin.com/in/zhimou-li">💼 Linkedin</a> </p>
 

@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: KL Divergence in Variational Inference.
 category: Machine Learning
-tags: [Machine Learning,mathematics]
-
+tags: [mathematics]
 ---
 非常好且深刻的问题！你触及了变分推断（Variational Inference, VI）的核心。
 

@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_12
 category: Causal inference
-tags: [DeepSeek-R1-0528,response_md]
-
+tags: [DeepSeek-R1-0528]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 12 of the book "Causal Inference: What If" by Hernán and Robins. The chapter is titled "IP Weighting and Marginal Structural Models". The chapter is divided into several sections. We will summarize each section in order, extracting technical points and fine points as required.

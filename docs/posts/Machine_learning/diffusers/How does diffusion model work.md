@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: How does diffusion model work
 category: Machine Learning
-tags: [Machine Learning,diffusers]
-
+tags: [diffusers]
 ---
 
 At its heart, a diffusion model is a generative model, which means its primary purpose is to create new data that is similar to the data it was trained on. In the context of images, this means generating new, realistic-looking pictures. The core idea behind diffusion models is both elegant and surprisingly intuitive: **to learn how to create data, you should first learn how to destroy it.**

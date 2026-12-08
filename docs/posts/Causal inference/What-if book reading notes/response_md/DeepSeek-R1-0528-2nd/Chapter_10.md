@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_10
 category: Causal inference
-tags: [DeepSeek-R1-0528-2nd,response_md]
-
+tags: [DeepSeek-R1-0528-2nd]
+article: false
+timeline: false
 ---
 <think>
 Hmm, the user has provided a detailed technical chapter from a PDF on causal inference, specifically Chapter 10 "Random Variability" from the book "Causal Inference: What If". They want me to summarize it following strict academic guidelines as a Nobel Prize-winning researcher. 

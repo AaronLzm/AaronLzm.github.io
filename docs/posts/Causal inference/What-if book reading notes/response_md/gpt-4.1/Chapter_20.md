@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_20
 category: Causal inference
-tags: [gpt-4.1,response_md]
-
+tags: [gpt-4.1]
+article: false
+timeline: false
 ---
 # Chapter 20: Treatment-Confounder Feedback  
 ## 主要内容、重点、技术要点及细节总结（中/英文）

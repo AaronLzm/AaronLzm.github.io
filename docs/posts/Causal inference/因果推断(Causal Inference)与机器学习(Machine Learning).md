@@ -2,8 +2,6 @@
 date: 2025-09-17 11:19:05
 title: 因果推断(Causal Inference)与机器学习(Machine Learning)
 category: Causal inference
-tags: [Causal inference,posts]
-
 ---
 因果推断(Causal Inference)与机器学习(Machine Learning)是两个既有紧密联系又存在显著区别的领域。简单来说，**因果推断本身并不是一种机器学习应用，而是一个独立的、旨在探究变量之间因果关系的统计学和数据科学分支。** 然而，随着技术的发展，这两个领域正在越来越多地结合，形成了“因果机器学习”这一前沿方向。
 

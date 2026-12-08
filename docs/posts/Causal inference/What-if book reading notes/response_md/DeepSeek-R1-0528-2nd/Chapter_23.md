@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_23
 category: Causal inference
-tags: [DeepSeek-R1-0528-2nd,response_md]
-
+tags: [DeepSeek-R1-0528-2nd]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 23: Causal Mediation from the provided text.

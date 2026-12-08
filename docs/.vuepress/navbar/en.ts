@@ -2,37 +2,39 @@ import { navbar } from "vuepress-theme-hope";
 
 export const enNavbar = navbar([
   "/",
-  //"/demo/",
   {
     text: "Posts",
     icon: "pen-to-square",
     prefix: "/posts/",
     children: [
       {
-        text: "machine learning",
-        icon: "pen-to-square",
-        prefix: "Machine_learning/",
+        text: "Machine Learning",
+        icon: "brain",
         children: [
-          { text: "CV", icon: "pen-to-square", link: "CV/" },
-          { text: "Bayesian", icon: "pen-to-square", link: "Bayesian/" },
+          { text: "Computer Vision", icon: "eye", link: "/posts/Machine_learning/CV/" },
+          { text: "Bayesian", icon: "chart-line", link: "/posts/Machine_learning/Bayesian/" },
+          { text: "Diffusion Models", icon: "image", link: "/posts/Machine_learning/diffusers/" },
+          { text: "Transformers & Tricks", icon: "wand-magic-sparkles", link: "/posts/Machine_learning/trick_layers/" },
         ],
       },
       {
-        text: "Causal inference",
-        icon: "pen-to-square",
+        text: "Causal Inference",
+        icon: "diagram-project",
         prefix: "Causal inference/",
         children: [
-          { text: "What-if?", icon: "pen-to-square", link: "What-if book reading notes/" },
+          { text: "What-if? reading notes", icon: "book-open", link: "What-if book reading notes/" },
         ],
       },
       {
-        text: "Inspirational",
-        icon: "pen-to-square",
-        prefix: "Inspirational/",
-        children:[
-          
-        ]
+        text: "Books",
+        icon: "book",
+        children: [
+          { text: "What If? (PDF chapters)", icon: "file-pdf", link: "/posts/books/what-if/" },
+        ],
       },
+      { text: "Inspirational", icon: "lightbulb", link: "/category/inspirational/" },
     ],
   },
+  { text: "Timeline", icon: "timeline", link: "/timeline/" },
+  { text: "About", icon: "circle-info", link: "/intro.html" },
 ]);

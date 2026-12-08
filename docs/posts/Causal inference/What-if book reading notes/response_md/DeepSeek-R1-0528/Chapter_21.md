@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_21
 category: Causal inference
-tags: [DeepSeek-R1-0528,response_md]
-
+tags: [DeepSeek-R1-0528]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 21 of the provided text. The chapter is titled "G-METHODS FOR TIME-VARYING TREATMENTS". The chapter has several sections, but the provided text covers sections 21.1 to 21.6. We will summarize each section in turn, following the required format.

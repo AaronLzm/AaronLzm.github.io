@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_6
 category: Causal inference
-tags: [DeepSeek-R1-0528,response_md]
-
+tags: [DeepSeek-R1-0528]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第6章的内容。这一章主要介绍了因果图（causal diagrams）的基本概念、结构规则以及如何用图形表示因果关系。我们将按照章节结构逐步总结，提炼技术重点和细节要点。

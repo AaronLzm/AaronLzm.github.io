@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_22
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第22章“目标试验模拟”的内容。本章主要讨论如何将观察性数据分析视为模拟一个假设的随机试验（目标试验），特别是针对持续治疗策略的因果推断。以下是本章内容的详细总结，严格遵循章节结构，提炼所有技术要点和细节要点，并包含必要的数学公式。

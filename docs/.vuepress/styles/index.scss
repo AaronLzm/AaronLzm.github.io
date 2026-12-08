@@ -1,1 +1,47 @@
 // place your custom styles here
+
+// Keep hero copy readable on bright parts of the background photo
+.vp-blog-hero-title,
+.vp-blog-hero-description {
+  text-shadow:
+    0 2px 24px rgb(0 0 0 / 45%),
+    0 1px 3px rgb(0 0 0 / 55%);
+}
+
+// Subtle lift on article cards
+.vp-article-item {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.vp-article-item:hover {
+  box-shadow: 0 10px 28px rgb(0 0 0 / 8%);
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .vp-article-item:hover {
+  box-shadow: 0 10px 28px rgb(0 0 0 / 35%);
+}
+
+// CV page name header
+.cv-name {
+  margin: 1rem 0 0.75rem;
+  color: var(--vp-c-accent);
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@media (max-width: 719px) {
+  .cv-name {
+    font-size: 1.9rem;
+  }
+}
+
+// Slightly stronger text selection color
+::selection {
+  background: rgb(0 47 167 / 22%);
+}

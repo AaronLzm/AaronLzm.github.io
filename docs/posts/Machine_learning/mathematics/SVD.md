@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: SVD
 category: Machine Learning
-tags: [Machine Learning,mathematics]
-
+tags: [mathematics]
 ---
 好的，我们一步一步来思考，彻底解释清楚奇异值分解（SVD）在机器学习中扮演的角色。
 

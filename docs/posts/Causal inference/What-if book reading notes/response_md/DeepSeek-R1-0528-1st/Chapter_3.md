@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_3
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 Hmm, the user has provided a detailed chapter from "Causal Inference: What If" on observational studies, requesting a comprehensive summary with strict adherence to technical accuracy. As a Nobel laureate researcher and technical expert, I need to meticulously extract all key points while maintaining absolute integrity of the original content.

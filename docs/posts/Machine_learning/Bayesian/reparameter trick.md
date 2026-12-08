@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: reparameter trick
 category: Machine Learning
-tags: [Machine Learning,Bayesian]
-
+tags: [Bayesian]
 ---
 
 在贝叶斯变分推断（Bayesian Variational Inference）中，重参数技巧（Reparameterization Trick）是一项核心技术，它巧妙地解决了在随机计算图中进行梯度反向传播的难题。简单来说，该技巧通过将随机变量的生成过程重构为一个确定性函数和一个独立的噪声源，从而使得整个模型可以进行端到端的梯度优化。

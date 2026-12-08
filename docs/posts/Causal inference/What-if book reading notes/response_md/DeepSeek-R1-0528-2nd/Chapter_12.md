@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_12
 category: Causal inference
-tags: [DeepSeek-R1-0528-2nd,response_md]
-
+tags: [DeepSeek-R1-0528-2nd]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 12 of the provided PDF. The chapter is titled "IP WEIGHTING AND MARGINAL STRUCTURAL MODELS". We will break it down by sections and subsections as per the provided text.

@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_23
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第23章“因果中介”的内容。本章主要讨论了因果中介分析的理论框架，特别是干预主义方法与传统方法的对比。以下是本章的详细总结，包括所有技术重点和细节要点。

@@ -2,8 +2,7 @@
 date: 2025-09-10 20:49:27
 title: ViT
 category: Machine Learning
-tags: [Machine Learning,CV]
-
+tags: [CV]
 ---
 ### Vision Transformer (ViT)：从文本到图像的革命性跨越
 

@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_16
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 We are summarizing Chapter 16: Instrumental Variable Estimation from the provided text.

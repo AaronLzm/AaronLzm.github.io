@@ -2,8 +2,9 @@
 date: 2025-09-17 11:19:05
 title: Chapter_1
 category: Causal inference
-tags: [DeepSeek-R1-0528-1st,response_md]
-
+tags: [DeepSeek-R1-0528-1st]
+article: false
+timeline: false
 ---
 <think>
 我们正在处理《因果推断：What If》第一章的内容。本章标题为“因果效应的定义”（A DEFINITION OF CAUSAL EFFECT）。根据用户要求，我们需要提炼所有技术重点和细节要点，使用中文总结，技术术语保留英文，数学公式用LaTeX格式。
