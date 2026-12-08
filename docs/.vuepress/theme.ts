@@ -276,7 +276,7 @@ export default hopeTheme({
           },
           {
             urlPattern: ({ request }) => request.destination === "image",
-            handler: "CacheFirst",
+            handler: "StaleWhileRevalidate",
             options: {
               cacheName: "images",
               expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 90 },
