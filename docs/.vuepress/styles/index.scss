@@ -8,24 +8,26 @@
     0 1px 3px rgb(0 0 0 / 55%);
 }
 
-// Subtle lift on article cards
-.vp-article-item {
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-}
+// Subtle lift on article cards (pointer devices only)
+@media (hover: hover) {
+  .vp-article-item {
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
 
-.vp-article-item:hover {
-  box-shadow: 0 10px 28px rgb(0 0 0 / 8%);
-  transform: translateY(-2px);
-}
+  .vp-article-item:hover {
+    box-shadow: 0 10px 28px rgb(0 0 0 / 8%);
+    transform: translateY(-2px);
+  }
 
-[data-theme="dark"] .vp-article-item:hover {
-  box-shadow: 0 10px 28px rgb(0 0 0 / 35%);
+  [data-theme="dark"] .vp-article-item:hover {
+    box-shadow: 0 10px 28px rgb(0 0 0 / 35%);
+  }
 }
 
 // CV page name header
-.cv-name {
+.vp-page .cv-name {
   margin: 1rem 0 0.75rem;
   color: var(--vp-c-accent);
   font-size: 2.5rem;
@@ -36,7 +38,7 @@
 }
 
 @media (max-width: 719px) {
-  .cv-name {
+  .vp-page .cv-name {
     font-size: 1.9rem;
   }
 }
@@ -44,4 +46,43 @@
 // Slightly stronger text selection color
 ::selection {
   background: rgb(0 47 167 / 22%);
+}
+
+// Mobile: wide tables become swipeable instead of getting clipped
+@media (max-width: 719px) {
+  .theme-hope-content table {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 0.85rem;
+  }
+
+  .theme-hope-content th,
+  .theme-hope-content td {
+    padding: 0.45em 0.55em;
+  }
+}
+
+// Mobile: give the PDF embed a readable fallback link
+.pdf-mobile-open {
+  display: none;
+}
+
+@media (max-width: 719px) {
+  .pdf-mobile-open {
+    display: block;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .pdf-mobile-open a {
+    display: inline-block;
+    padding: 0.55em 1em;
+    border-radius: 0.5rem;
+    background: var(--vp-c-accent-bg);
+    color: var(--vp-c-white);
+    font-weight: 600;
+    text-decoration: none;
+  }
 }

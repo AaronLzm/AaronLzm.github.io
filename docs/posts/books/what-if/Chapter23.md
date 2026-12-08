@@ -8,3 +8,4 @@ pageInfo: ["Date"]
 ---
 
 <PDF url="/books_pdf/what-if/Chapter_23.pdf" />
+<p class="pdf-mobile-open"><a href="/books_pdf/what-if/Chapter_23.pdf" target="_blank" rel="noopener">Open PDF in a new tab</a></p>

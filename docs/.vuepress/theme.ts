@@ -200,6 +200,7 @@ export default hopeTheme({
       repoId:"R_kgDOPwyqlw",
       category: "General",
       categoryId:"DIC_kwDOPwyql84Cvf-v",
+      darkTheme: "dark_dimmed",
     },
 
     copyright: {

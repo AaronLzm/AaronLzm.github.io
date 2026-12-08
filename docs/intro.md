@@ -6,6 +6,7 @@ star: true
 sticky: true
 title: Curriculum Vitae
 description: Cloud & ML engineer with 5+ years of experience in Azure, Kubernetes and machine learning.
+excerpt: Cloud & ML engineer with 5+ years of experience across Azure, Kubernetes and ML pipelines.
 pageInfo: false
 ---
 
@@ -61,11 +62,11 @@ Hainan University | *Graduated: 2016*
 
 ## 🔧 Technical Expertise  
 
-| **Cloud**      | **ML/AI**              | **Languages** | **Tools**        |  
-|----------------|------------------------|---------------|------------------|  
-| Azure Services | Generative Models      | Python        | Kubernetes       |  
-| PaaS Solutions | Deep Learning          | JavaScript    | Spark            |  
-| Microservices  | NLP Applications       | SQL           | Hadoop           |  
-| CI/CD Pipelines| Bayesian Methods       |               | Jenkins          |  
+| **Area**      | **Skills**                                                          |
+|---------------|---------------------------------------------------------------------|
+| **Cloud**     | Azure Services · PaaS Solutions · Microservices · CI/CD Pipelines   |
+| **ML/AI**     | Generative Models · Deep Learning · NLP Applications · Bayesian Methods |
+| **Languages** | Python · JavaScript · SQL                                           |
+| **Tools**     | Kubernetes · Spark · Hadoop · Jenkins                               |
 
 ---
