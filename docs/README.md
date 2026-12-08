@@ -8,7 +8,13 @@ heroImage: #https://avatars.githubusercontent.com/u/13514693?s=400&u=c9045dcc8b2
 heroText: Zhimou “Aaron” Li's blog
 tagline: <span id="typed_tag0"></span>
 heroFullScreen: true
-bgImage: /assets/images/IMG_0976.jpg
+bgImage: /assets/images/IMG_0976.webp
+head:
+  - - link
+    - rel: preload
+      as: image
+      href: /assets/images/IMG_0976.webp
+      fetchpriority: high
 footer: <p><a href="mailto:lzm_aaron@outlook.com">Mind to drop me a mail?</a></p>
 #projects:
 #  - icon: folder-open

@@ -1,5 +1,5 @@
 ---
-cover: /assets/images/cover2.jpg
+cover: /assets/images/cover2.webp
 icon: pen-to-square
 date: 2025-09-10
 ---

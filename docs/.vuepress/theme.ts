@@ -191,6 +191,9 @@ export default hopeTheme({
           indexContent: true,
           suggestion: true,
           hotKeys: [{ key: "k", ctrl: true }, { key: "/", ctrl: true }],
+          filter: (page) =>
+            !page.path.includes("/response_md/") &&
+            !page.path.startsWith("/posts/books/what-if/"),
         
     },
 
@@ -227,61 +230,123 @@ export default hopeTheme({
       prefix: "fa6-solid:",
     },
 
-    // install @vuepress/plugin-pwa and uncomment these if you want a PWA
-    // pwa: {
-    //   favicon: "/favicon.ico",
-    //   cacheHTML: true,
-    //   cacheImage: true,
-    //   appendBase: true,
-    //   apple: {
-    //     icon: "/assets/icon/apple-icon-152.png",
-    //     statusBarColor: "black",
-    //   },
-    //   msTile: {
-    //     image: "/assets/icon/ms-icon-144.png",
-    //     color: "#ffffff",
-    //   },
-    //   manifest: {
-    //     icons: [
-    //       {
-    //         src: "/assets/icon/chrome-mask-512.png",
-    //         sizes: "512x512",
-    //         purpose: "maskable",
-    //         type: "image/png",
-    //       },
-    //       {
-    //         src: "/assets/icon/chrome-mask-192.png",
-    //         sizes: "192x192",
-    //         purpose: "maskable",
-    //         type: "image/png",
-    //       },
-    //       {
-    //         src: "/assets/icon/chrome-512.png",
-    //         sizes: "512x512",
-    //         type: "image/png",
-    //       },
-    //       {
-    //         src: "/assets/icon/chrome-192.png",
-    //         sizes: "192x192",
-    //         type: "image/png",
-    //       },
-    //     ],
-    //     shortcuts: [
-    //       {
-    //         name: "Demo",
-    //         short_name: "Demo",
-    //         url: "/demo/",
-    //         icons: [
-    //           {
-    //             src: "/assets/icon/guide-maskable.png",
-    //             sizes: "192x192",
-    //             purpose: "maskable",
-    //             type: "image/png",
-    //           },
-    //         ],
-    //       },
-    //     ],
-    //   },
-    // },
+    // PWA / installable app support
+    pwa: {
+      favicon: "/favicon.ico",
+      themeColor: "#002fa7",
+      cacheHTML: false,
+      cacheImage: false,
+      appendBase: true,
+      update: "hint",
+      generateSWConfig: {
+        // Keep the install download small: no page chunks, fonts or PDFs in precache.
+        globIgnores: [
+          "**/*.js",
+          "**/*.woff",
+          "**/*.woff2",
+          "**/*.ttf",
+          "**/books_pdf/**",
+          "**/*.pdf",
+        ],
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.destination === "document",
+            handler: "NetworkFirst",
+            options: {
+              cacheName: "pages",
+              networkTimeoutSeconds: 3,
+              expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
+          {
+            urlPattern: ({ request }) => request.destination === "script",
+            handler: "StaleWhileRevalidate",
+            options: {
+              cacheName: "scripts",
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 30 },
+            },
+          },
+          {
+            urlPattern: ({ request }) => request.destination === "font",
+            handler: "CacheFirst",
+            options: {
+              cacheName: "fonts",
+              expiration: { maxEntries: 30, maxAgeSeconds: 60 * 60 * 24 * 365 },
+            },
+          },
+          {
+            urlPattern: ({ request }) => request.destination === "image",
+            handler: "CacheFirst",
+            options: {
+              cacheName: "images",
+              expiration: { maxEntries: 60, maxAgeSeconds: 60 * 60 * 24 * 90 },
+            },
+          },
+        ],
+      },
+      apple: {
+        icon: "/assets/icon/apple-icon-152.png",
+      },
+      manifest: {
+        name: "Aaron's Blog",
+        short_name: "Aaron",
+        description: "Notes on machine learning, causal inference and cloud.",
+        lang: "en-US",
+        display: "standalone",
+        orientation: "any",
+        theme_color: "#002fa7",
+        background_color: "#002fa7",
+        icons: [
+          {
+            src: "/assets/icon/chrome-mask-512.png",
+            sizes: "512x512",
+            purpose: "maskable",
+            type: "image/png",
+          },
+          {
+            src: "/assets/icon/chrome-mask-192.png",
+            sizes: "192x192",
+            purpose: "maskable",
+            type: "image/png",
+          },
+          {
+            src: "/assets/icon/chrome-512.png",
+            sizes: "512x512",
+            type: "image/png",
+          },
+          {
+            src: "/assets/icon/chrome-192.png",
+            sizes: "192x192",
+            type: "image/png",
+          },
+        ],
+        shortcuts: [
+          {
+            name: "Curriculum Vitae",
+            short_name: "CV",
+            url: "/intro.html",
+            icons: [
+              {
+                src: "/assets/icon/chrome-192.png",
+                sizes: "192x192",
+                type: "image/png",
+              },
+            ],
+          },
+          {
+            name: "Machine Learning",
+            short_name: "ML",
+            url: "/category/machine-learning/",
+            icons: [
+              {
+                src: "/assets/icon/chrome-192.png",
+                sizes: "192x192",
+                type: "image/png",
+              },
+            ],
+          },
+        ],
+      },
+    },
   },
 });

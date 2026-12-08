@@ -1,7 +1,7 @@
 ---
 date: 2025-07-01 00:19:01
 icon: circle-info
-cover: /assets/images/cover3.jpg
+cover: /assets/images/cover3.webp
 description: 云计算与机器学习工程师，5 年以上 Azure、Kubernetes 与机器学习工程经验。
 excerpt: 云计算与机器学习工程师，5 年以上 Azure、Kubernetes 与机器学习工程经验。
 pageInfo: false
