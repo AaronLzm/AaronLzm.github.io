@@ -16,6 +16,18 @@ head:
       href: /assets/images/IMG_0976.webp
       fetchpriority: high
 footer: <p><a href="mailto:lzm_aaron@outlook.com">Mind to drop me a mail?</a></p>
+# Shown as cards right under the hero. Absolute https:// links do a real page load, which the
+# self-contained apps under /lab/ need (a relative link would be routed inside VuePress → 404).
+projects:
+  - icon: diagram-project
+    name: "Lab · LeetCode Hot 100 visualizer"
+    desc: "Watch all 100 solutions run line by line: arrays, pointers, trees and the call stack. Built for focus."
+    link: https://aaronlzm.github.io/lab/hot100/index.html
+
+  - icon: book-open
+    name: "About AlgoFocus"
+    desc: "How the visualizer works, and why it is designed for learners with ADHD."
+    link: /posts/Algorithms/algofocus-leetcode-hot-100.html
 #projects:
 #  - icon: folder-open
 #    name: project name
