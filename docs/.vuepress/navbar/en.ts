@@ -35,6 +35,14 @@ export const enNavbar = navbar([
       { text: "Inspirational", icon: "lightbulb", link: "/category/inspirational/" },
     ],
   },
+  {
+    text: "Lab",
+    icon: "flask",
+    children: [
+      { text: "LeetCode Hot 100 visualizer", icon: "diagram-project", link: "https://aaronlzm.github.io/lab/hot100/index.html" },
+      { text: "About AlgoFocus", icon: "book-open", link: "/posts/Algorithms/algofocus-leetcode-hot-100.html" },
+    ],
+  },
   { text: "Timeline", icon: "timeline", link: "/timeline/" },
   { text: "About", icon: "circle-info", link: "/intro.html" },
 ]);

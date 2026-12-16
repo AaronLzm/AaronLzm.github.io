@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("algofocus:color-scheme")??"light dark";for(const[k,v]of Object.entries(JSON.parse(localStorage.getItem("algofocus:prefs")??"{}")))document.documentElement.dataset[k]=v}catch{}</script>
+<title>#11 Container With Most Water · AlgoFocus</title>
+<meta name="description" content="Step-by-step visual walkthrough of LeetCode 11: Container With Most Water.">
+<link rel="stylesheet" href="../static/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%232f5fb3' stroke-width='2.5'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%232f5fb3'/%3E%3C/svg%3E">
+<script type="module" src="../static/prefs.js"></script>
+<script type="module" src="../static/viz.js"></script>
+</head>
+<body>
+<a class="skip-link visually-hidden" href="#content">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◎</span> AlgoFocus</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="../index.html">All problems</a></li>
+      <li><a href="../guide.html">How to use</a></li>
+      <li><a href="/">← Aaron&#x27;s blog</a></li>
+    </ul>
+  </nav>
+  <button type="button" class="ghost" id="open-settings" aria-haspopup="dialog">⚙ Settings</button>
+</header>
+<main id="content" class="problem" data-number="11">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">All problems</a> › <a href="../index.html#two-pointers">Two Pointers</a>
+  </nav>
+  <header class="problem-head">
+    <h1><span class="num">#11</span> Container With Most Water</h1>
+    <div class="head-meta">
+      <span class="pill pill-medium">Medium</span>
+      <a class="leetcode" href="https://leetcode.com/problems/container-with-most-water/" target="_blank" rel="noopener">Open on LeetCode ↗</a>
+      <button type="button" class="ghost" id="focus-toggle" aria-pressed="false">🎯 Focus mode</button>
+      <button type="button" class="ghost" id="timer-toggle">⏱ Start focus timer</button>
+      <span id="timer-display" class="timer" role="timer" aria-live="off" hidden></span>
+    </div>
+  </header>
+
+  <ol class="cards" aria-label="Learn this problem in four short parts">
+    <li class="card card-goal">
+      <h2><span class="card-step" aria-hidden="true">1</span> The goal</h2>
+      <p class="big">Pick two walls that hold the most water and return that amount.</p>
+    </li>
+    <li class="card card-insight">
+      <h2><span class="card-step" aria-hidden="true">2</span> The key idea</h2>
+      <p class="big">Start with the widest pair. The shorter wall limits the water, so moving the taller wall can only make things worse. Always move the shorter one.</p>
+      <p class="analogy"><span aria-hidden="true">🧩</span> <strong>Picture it:</strong> Like squeezing an accordion: you give up width, so you only do it when you might gain height.</p>
+    </li>
+    <li class="card card-plan">
+      <h2><span class="card-step" aria-hidden="true">3</span> The plan</h2>
+      <ol class="plan"><li><label><input type="checkbox" class="plan-check"> <span>Put <code>l</code> at the left end and <code>r</code> at the right end.</span></label></li><li><label><input type="checkbox" class="plan-check"> <span>Area = shorter wall × distance between them.</span></label></li><li><label><input type="checkbox" class="plan-check"> <span>Keep the best area.</span></label></li><li><label><input type="checkbox" class="plan-check"> <span>Move the shorter wall inward. Stop when they meet.</span></label></li></ol>
+      <p class="muted small">Tick each step once it makes sense. No rush.</p>
+    </li>
+  </ol>
+
+  <section class="viz" aria-labelledby="viz-title">
+    <div class="viz-head">
+      <h2 id="viz-title"><span class="card-step" aria-hidden="true">4</span> Watch it run</h2>
+      <div class="example-tabs" role="group" aria-label="Choose an example"><button type="button" class="example-tab" data-index="0" aria-pressed="true">Example 1: classic</button><button type="button" class="example-tab" data-index="1" aria-pressed="false">Example 2: two walls</button></div>
+    </div>
+    <div class="io-summary" id="io-summary"></div>
+    <div class="controls" role="group" aria-label="Playback">
+      <button type="button" id="btn-first" title="First step (Home)" aria-label="First step">⏮</button>
+      <button type="button" id="btn-prev" title="Previous step (←)" aria-label="Previous step">◀ Back</button>
+      <button type="button" id="btn-play" class="primary" title="Play or pause (Space)">▶ Play</button>
+      <button type="button" id="btn-next" class="primary" title="Next step (→)" aria-label="Next step">Next ▶</button>
+      <button type="button" id="btn-last" title="Last step (End)" aria-label="Last step">⏭</button>
+      <span class="step-count" id="step-count" aria-live="off">Step 1 / 1</span>
+      <span class="call-jumps" id="call-jumps" hidden>
+        <button type="button" id="btn-over" title="Skip over the call about to start (Shift+→)">↷ Skip this call</button>
+        <button type="button" id="btn-out" title="Run until the current function returns (Shift+↑)">⤴ Finish this call</button>
+      </span>
+      <label class="speed"><span>Speed</span> <input type="range" id="speed" min="1" max="5" step="1" value="2" aria-valuetext="slow"></label>
+      <label class="quiz-toggle"><input type="checkbox" id="quiz-mode"> 🤔 Predict mode</label>
+    </div>
+    <label class="visually-hidden" for="scrubber">Jump to step</label>
+    <input type="range" id="scrubber" class="scrubber" min="0" max="0" value="0">
+    <div class="viz-grid">
+      <div class="viz-col">
+      <section class="panel panel-code" aria-labelledby="code-title">
+        <h3 id="code-title">Code <span class="muted small">(the line about to run is highlighted)</span></h3>
+        <ol class="code" id="code"><li data-line="1"><span class="ln" aria-hidden="true">1</span><span class="src"><span class="k">class</span> <span class="d">Solution</span>:</span></li><li data-line="2"><span class="ln" aria-hidden="true">2</span><span class="src">    <span class="k">def</span> <span class="d">maxArea</span>(<span class="sf">self</span>, height: <span class="b">list</span>[<span class="b">int</span>]) -&gt; <span class="b">int</span>:</span></li><li data-line="3"><span class="ln" aria-hidden="true">3</span><span class="src">        <span class="c"># start with the widest container: one wall at each end</span></span></li><li data-line="4"><span class="ln" aria-hidden="true">4</span><span class="src">        l, r = <span class="n">0</span>, <span class="b">len</span>(height) - <span class="n">1</span></span></li><li data-line="5"><span class="ln" aria-hidden="true">5</span><span class="src">        best = <span class="n">0</span></span></li><li data-line="6"><span class="ln" aria-hidden="true">6</span><span class="src">        <span class="k">while</span> l &lt; r:</span></li><li data-line="7"><span class="ln" aria-hidden="true">7</span><span class="src">            <span class="c"># water can only rise as high as the shorter wall</span></span></li><li data-line="8"><span class="ln" aria-hidden="true">8</span><span class="src">            area = <span class="b">min</span>(height[l], height[r]) * (r - l)</span></li><li data-line="9"><span class="ln" aria-hidden="true">9</span><span class="src">            best = <span class="b">max</span>(best, area)</span></li><li data-line="10"><span class="ln" aria-hidden="true">10</span><span class="src">            <span class="k">if</span> height[l] &lt; height[r]:</span></li><li data-line="11"><span class="ln" aria-hidden="true">11</span><span class="src">                l += <span class="n">1</span>  <span class="c"># the left wall is the limit, so try a taller one</span></span></li><li data-line="12"><span class="ln" aria-hidden="true">12</span><span class="src">            <span class="k">else</span>:</span></li><li data-line="13"><span class="ln" aria-hidden="true">13</span><span class="src">                r -= <span class="n">1</span>  <span class="c"># the right wall is the limit (or a tie), so move it</span></span></li><li data-line="14"><span class="ln" aria-hidden="true">14</span><span class="src">        <span class="k">return</span> best</span></li></ol>
+      </section>
+      <section class="panel panel-stack" aria-labelledby="stack-title">
+        <h3 id="stack-title">Call stack <span class="muted small">(newest on top)</span></h3>
+        <ol id="stack" class="stack" reversed></ol>
+        <details id="calltree-wrap" class="calltree-wrap" hidden>
+          <summary>Recursion tree</summary>
+          <div id="calltree" class="calltree"></div>
+        </details>
+      </section>
+      </div>
+      <div class="viz-col">
+      <section class="panel panel-story" aria-labelledby="story-title">
+        <h3 id="story-title">What just happened</h3>
+        <div id="why" class="why" hidden></div>
+        <ul id="story" class="story"></ul>
+        <div id="quiz" class="quiz" hidden></div>
+        <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+      </section>
+      <section class="panel panel-data" aria-labelledby="data-title">
+        <h3 id="data-title">Data <span class="muted small">(changes glow)</span></h3>
+        <div id="data" class="data"></div>
+      </section>
+      </div>
+    </div>
+    <p class="keys muted small">Keys: <kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>Space</kbd> play/pause · <kbd>Home</kbd>/<kbd>End</kbd> jump · <kbd>Shift</kbd>+<kbd>→</kbd> skip a call · <kbd>Shift</kbd>+<kbd>↑</kbd> finish a call · <kbd>F</kbd> focus mode</p>
+  </section>
+
+  <section class="card wrap-up" aria-labelledby="wrap-title">
+    <h2 id="wrap-title"><span class="card-step" aria-hidden="true">5</span> Wrap-up</h2>
+    <dl class="complexity">
+      <div><dt>⏱ Time</dt><dd>O(n) — the pointers meet after n steps.</dd></div>
+      <div><dt>📦 Space</dt><dd>O(1) — a few numbers.</dd></div>
+    </dl>
+    <h3>Watch out for</h3>
+    <ul class="pitfalls"><li>Checking every pair works but is O(n²) and too slow.</li><li>Moving the taller wall can never find a bigger area.</li></ul>
+    <div class="done-row">
+      <button type="button" class="button primary" id="mark-done" aria-pressed="false">✓ I understand this one</button>
+      <span id="done-status" class="muted" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Previous and next problem"><a rel="prev" href="0283-move-zeroes.html">← #283 Move Zeroes</a><a rel="next" href="0015-3sum.html">#15 3Sum →</a></nav>
+  <script type="application/json" id="problem-data">{"number":11,"title":"Container With Most Water","design":false,"examples":[{"steps":[{"ev":"call","line":2,"frames":[{"id":1,"c":0,"name":"maxArea","line":2,"vars":[["height",["r",1]]]}],"heap":[[1,0]],"msg":["Start: call `maxArea(height=[1, 8, 6, 2, 5, 4, …])`."]},{"ev":"line","line":4,"frames":[{"id":1,"c":0,"name":"maxArea","line":4,"vars":[["height",["r",1]]]}],"heap":[[1,0]],"msg":[],"ran":2,"why":"start with the widest container: one wall at each end"},{"ev":"line","line":5,"frames":[{"id":1,"c":0,"name":"maxArea","line":5,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",8]]]}],"heap":[[1,0]],"msg":["Changed: new variable `l` = 0; new variable `r` = 8"],"ran":4},{"ev":"line","line":6,"frames":[{"id":1,"c":0,"name":"maxArea","line":6,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",8]],["best",["i",0]]]}],"heap":[[1,0]],"msg":["Changed: new variable `best` = 0"],"ran":5,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"maxArea","line":8,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",8]],["best",["i",0]]]}],"heap":[[1,0]],"msg":["The `while` condition is still True → run the loop body (round 1)."],"ran":6,"why":"water can only rise as high as the shorter wall"},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"maxArea","line":9,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",8]],["best",["i",0]],["area",["i",8]]]}],"heap":[[1,0]],"msg":["Changed: new variable `area` = 8"],"ran":8},{"ev":"line","line":10,"frames":[{"id":1,"c":0,"name":"maxArea","line":10,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",8]],["best",["i",8]],["area",["i",8]]]}],"heap":[[1,0]],"msg":["Changed: `best`: 0 → 8"],"ran":9,"br":{"kind":"if","taken":true}},{"ev":"line","line":11,"frames":[{"id":1,"c":0,"name":"maxArea","line":11,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",8]],["best",["i",8]],["area",["i",8]]]}],"heap":[[1,0]],"msg":["The `if` condition was True → run its block."],"ran":10,"why":"the left wall is the limit, so try a taller one"},{"ev":"line","line":6,"frames":[{"id":1,"c":0,"name":"maxArea","line":6,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",8]],["best",["i",8]],["area",["i",8]]]}],"heap":[[1,0]],"msg":["Back to the top of the `while` loop on line 6.","Changed: `l`: 0 → 1"],"ran":11,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"maxArea","line":8,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",8]],["best",["i",8]],["area",["i",8]]]}],"heap":[[1,0]],"msg":["The `while` condition is still True → run the loop body (round 2)."],"ran":6,"why":"water can only rise as high as the shorter wall","wr":1},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"maxArea","line":9,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",8]],["best",["i",8]],["area",["i",49]]]}],"heap":[[1,0]],"msg":["Changed: `area`: 8 → 49"],"ran":8},{"ev":"line","line":10,"frames":[{"id":1,"c":0,"name":"maxArea","line":10,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",8]],["best",["i",49]],["area",["i",49]]]}],"heap":[[1,0]],"msg":["Changed: `best`: 8 → 49"],"ran":9,"br":{"kind":"if","taken":false}},{"ev":"line","line":13,"frames":[{"id":1,"c":0,"name":"maxArea","line":13,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",8]],["best",["i",49]],["area",["i",49]]]}],"heap":[[1,0]],"msg":["The `if` condition was False → skip its block."],"ran":10,"why":"the right wall is the limit (or a tie), so move it"},{"ev":"line","line":6,"frames":[{"id":1,"c":0,"name":"maxArea","line":6,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",7]],["best",["i",49]],["area",["i",49]]]}],"heap":[[1,0]],"msg":["Back to the top of the `while` loop on line 6.","Changed: `r`: 8 → 7"],"ran":13,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"maxArea","line":8,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",7]],["best",["i",49]],["area",["i",49]]]}],"heap":[[1,0]],"msg":["The `while` condition is still True → run the loop body (round 3)."],"ran":6,"why":"water can only rise as high as the shorter wall","wr":1},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"maxArea","line":9,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",7]],["best",["i",49]],["area",["i",18]]]}],"heap":[[1,0]],"msg":["Changed: `area`: 49 → 18"],"ran":8},{"ev":"line","line":10,"frames":[{"id":1,"c":0,"name":"maxArea","line":10,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",7]],["best",["i",49]],["area",["i",18]]]}],"heap":[[1,0]],"msg":[],"ran":9,"br":{"kind":"if","taken":false}},{"ev":"line","line":13,"frames":[{"id":1,"c":0,"name":"maxArea","line":13,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",7]],["best",["i",49]],["area",["i",18]]]}],"heap":[[1,0]],"msg":["The `if` condition was False → skip its block."],"ran":10,"why":"the right wall is the limit (or a tie), so move it","wr":1},{"ev":"line","line":6,"frames":[{"id":1,"c":0,"name":"maxArea","line":6,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",6]],["best",["i",49]],["area",["i",18]]]}],"heap":[[1,0]],"msg":["Back to the top of the `while` loop on line 6.","Changed: `r`: 7 → 6"],"ran":13,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"maxArea","line":8,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",6]],["best",["i",49]],["area",["i",18]]]}],"heap":[[1,0]],"msg":["The `while` condition is still True → run the loop body (round 4)."],"ran":6,"why":"water can only rise as high as the shorter wall","wr":1},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"maxArea","line":9,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",6]],["best",["i",49]],["area",["i",40]]]}],"heap":[[1,0]],"msg":["Changed: `area`: 18 → 40"],"ran":8},{"ev":"line","line":10,"frames":[{"id":1,"c":0,"name":"maxArea","line":10,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",6]],["best",["i",49]],["area",["i",40]]]}],"heap":[[1,0]],"msg":[],"ran":9,"br":{"kind":"if","taken":false}},{"ev":"line","line":13,"frames":[{"id":1,"c":0,"name":"maxArea","line":13,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",6]],["best",["i",49]],["area",["i",40]]]}],"heap":[[1,0]],"msg":["The `if` condition was False → skip its block."],"ran":10,"why":"the right wall is the limit (or a tie), so move it","wr":1},{"ev":"line","line":6,"frames":[{"id":1,"c":0,"name":"maxArea","line":6,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",5]],["best",["i",49]],["area",["i",40]]]}],"heap":[[1,0]],"msg":["Back to the top of the `while` loop on line 6.","Changed: `r`: 6 → 5"],"ran":13,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"maxArea","line":8,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",5]],["best",["i",49]],["area",["i",40]]]}],"heap":[[1,0]],"msg":["The `while` condition is still True → run the loop body (round 5)."],"ran":6,"why":"water can only rise as high as the shorter wall","wr":1},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"maxArea","line":9,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",5]],["best",["i",49]],["area",["i",16]]]}],"heap":[[1,0]],"msg":["Changed: `area`: 40 → 16"],"ran":8},{"ev":"line","line":10,"frames":[{"id":1,"c":0,"name":"maxArea","line":10,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",5]],["best",["i",49]],["area",["i",16]]]}],"heap":[[1,0]],"msg":[],"ran":9,"br":{"kind":"if","taken":false}},{"ev":"line","line":13,"frames":[{"id":1,"c":0,"name":"maxArea","line":13,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",5]],["best",["i",49]],["area",["i",16]]]}],"heap":[[1,0]],"msg":["The `if` condition was False → skip its block."],"ran":10,"why":"the right wall is the limit (or a tie), so move it","wr":1},{"ev":"line","line":6,"frames":[{"id":1,"c":0,"name":"maxArea","line":6,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",4]],["best",["i",49]],["area",["i",16]]]}],"heap":[[1,0]],"msg":["Back to the top of the `while` loop on line 6.","Changed: `r`: 5 → 4"],"ran":13,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"maxArea","line":8,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",4]],["best",["i",49]],["area",["i",16]]]}],"heap":[[1,0]],"msg":["The `while` condition is still True → run the loop body (round 6)."],"ran":6,"why":"water can only rise as high as the shorter wall","wr":1},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"maxArea","line":9,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",4]],["best",["i",49]],["area",["i",15]]]}],"heap":[[1,0]],"msg":["Changed: `area`: 16 → 15"],"ran":8},{"ev":"line","line":10,"frames":[{"id":1,"c":0,"name":"maxArea","line":10,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",4]],["best",["i",49]],["area",["i",15]]]}],"heap":[[1,0]],"msg":[],"ran":9,"br":{"kind":"if","taken":false}},{"ev":"line","line":13,"frames":[{"id":1,"c":0,"name":"maxArea","line":13,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",4]],["best",["i",49]],["area",["i",15]]]}],"heap":[[1,0]],"msg":["The `if` condition was False → skip its block."],"ran":10,"why":"the right wall is the limit (or a tie), so move it","wr":1},{"ev":"line","line":6,"frames":[{"id":1,"c":0,"name":"maxArea","line":6,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",3]],["best",["i",49]],["area",["i",15]]]}],"heap":[[1,0]],"msg":["Back to the top of the `while` loop on line 6.","Changed: `r`: 4 → 3"],"ran":13,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"maxArea","line":8,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",3]],["best",["i",49]],["area",["i",15]]]}],"heap":[[1,0]],"msg":["The `while` condition is still True → run the loop body (round 7)."],"ran":6,"why":"water can only rise as high as the shorter wall","wr":1},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"maxArea","line":9,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",3]],["best",["i",49]],["area",["i",4]]]}],"heap":[[1,0]],"msg":["Changed: `area`: 15 → 4"],"ran":8},{"ev":"line","line":10,"frames":[{"id":1,"c":0,"name":"maxArea","line":10,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",3]],["best",["i",49]],["area",["i",4]]]}],"heap":[[1,0]],"msg":[],"ran":9,"br":{"kind":"if","taken":false}},{"ev":"line","line":13,"frames":[{"id":1,"c":0,"name":"maxArea","line":13,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",3]],["best",["i",49]],["area",["i",4]]]}],"heap":[[1,0]],"msg":["The `if` condition was False → skip its block."],"ran":10,"why":"the right wall is the limit (or a tie), so move it","wr":1},{"ev":"line","line":6,"frames":[{"id":1,"c":0,"name":"maxArea","line":6,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",2]],["best",["i",49]],["area",["i",4]]]}],"heap":[[1,0]],"msg":["Back to the top of the `while` loop on line 6.","Changed: `r`: 3 → 2"],"ran":13,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"maxArea","line":8,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",2]],["best",["i",49]],["area",["i",4]]]}],"heap":[[1,0]],"msg":["The `while` condition is still True → run the loop body (round 8)."],"ran":6,"why":"water can only rise as high as the shorter wall","wr":1},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"maxArea","line":9,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",2]],["best",["i",49]],["area",["i",6]]]}],"heap":[[1,0]],"msg":["Changed: `area`: 4 → 6"],"ran":8},{"ev":"line","line":10,"frames":[{"id":1,"c":0,"name":"maxArea","line":10,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",2]],["best",["i",49]],["area",["i",6]]]}],"heap":[[1,0]],"msg":[],"ran":9,"br":{"kind":"if","taken":false}},{"ev":"line","line":13,"frames":[{"id":1,"c":0,"name":"maxArea","line":13,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",2]],["best",["i",49]],["area",["i",6]]]}],"heap":[[1,0]],"msg":["The `if` condition was False → skip its block."],"ran":10,"why":"the right wall is the limit (or a tie), so move it","wr":1},{"ev":"line","line":6,"frames":[{"id":1,"c":0,"name":"maxArea","line":6,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",1]],["best",["i",49]],["area",["i",6]]]}],"heap":[[1,0]],"msg":["Back to the top of the `while` loop on line 6.","Changed: `r`: 2 → 1"],"ran":13,"br":{"kind":"while","taken":false}},{"ev":"line","line":14,"frames":[{"id":1,"c":0,"name":"maxArea","line":14,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",1]],["best",["i",49]],["area",["i",6]]]}],"heap":[[1,0]],"msg":["The `while` condition is False → the loop ends."],"ran":6},{"ev":"return","line":14,"frames":[{"id":1,"c":0,"name":"maxArea","line":14,"vars":[["height",["r",1]],["l",["i",1]],["r",["i",1]],["best",["i",49]],["area",["i",6]]]}],"heap":[[1,0]],"msg":["✅ Finished! `maxArea` returns `49`."],"ran":14,"ret":["i",49]}],"objects":[{"k":"list","v":[["i",1],["i",8],["i",6],["i",2],["i",5],["i",4],["i",8],["i",3],["i",7]],"n":9}],"calls":[{"id":0,"p":null,"name":"maxArea","args":"height=[1, 8, 6, 2, 5, 4, …]","s":0,"e":45,"ret":"49"}],"truncated":false,"error":null,"input":{"height":[1,8,6,2,5,4,8,3,7]},"label":"classic","expected":49,"answer":49,"passed":true},{"steps":[{"ev":"call","line":2,"frames":[{"id":1,"c":0,"name":"maxArea","line":2,"vars":[["height",["r",1]]]}],"heap":[[1,0]],"msg":["Start: call `maxArea(height=[1, 1])`."]},{"ev":"line","line":4,"frames":[{"id":1,"c":0,"name":"maxArea","line":4,"vars":[["height",["r",1]]]}],"heap":[[1,0]],"msg":[],"ran":2,"why":"start with the widest container: one wall at each end"},{"ev":"line","line":5,"frames":[{"id":1,"c":0,"name":"maxArea","line":5,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",1]]]}],"heap":[[1,0]],"msg":["Changed: new variable `l` = 0; new variable `r` = 1"],"ran":4},{"ev":"line","line":6,"frames":[{"id":1,"c":0,"name":"maxArea","line":6,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",1]],["best",["i",0]]]}],"heap":[[1,0]],"msg":["Changed: new variable `best` = 0"],"ran":5,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"maxArea","line":8,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",1]],["best",["i",0]]]}],"heap":[[1,0]],"msg":["The `while` condition is still True → run the loop body (round 1)."],"ran":6,"why":"water can only rise as high as the shorter wall"},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"maxArea","line":9,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",1]],["best",["i",0]],["area",["i",1]]]}],"heap":[[1,0]],"msg":["Changed: new variable `area` = 1"],"ran":8},{"ev":"line","line":10,"frames":[{"id":1,"c":0,"name":"maxArea","line":10,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",1]],["best",["i",1]],["area",["i",1]]]}],"heap":[[1,0]],"msg":["Changed: `best`: 0 → 1"],"ran":9,"br":{"kind":"if","taken":false}},{"ev":"line","line":13,"frames":[{"id":1,"c":0,"name":"maxArea","line":13,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",1]],["best",["i",1]],["area",["i",1]]]}],"heap":[[1,0]],"msg":["The `if` condition was False → skip its block."],"ran":10,"why":"the right wall is the limit (or a tie), so move it"},{"ev":"line","line":6,"frames":[{"id":1,"c":0,"name":"maxArea","line":6,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",0]],["best",["i",1]],["area",["i",1]]]}],"heap":[[1,0]],"msg":["Back to the top of the `while` loop on line 6.","Changed: `r`: 1 → 0"],"ran":13,"br":{"kind":"while","taken":false}},{"ev":"line","line":14,"frames":[{"id":1,"c":0,"name":"maxArea","line":14,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",0]],["best",["i",1]],["area",["i",1]]]}],"heap":[[1,0]],"msg":["The `while` condition is False → the loop ends."],"ran":6},{"ev":"return","line":14,"frames":[{"id":1,"c":0,"name":"maxArea","line":14,"vars":[["height",["r",1]],["l",["i",0]],["r",["i",0]],["best",["i",1]],["area",["i",1]]]}],"heap":[[1,0]],"msg":["✅ Finished! `maxArea` returns `1`."],"ran":14,"ret":["i",1]}],"objects":[{"k":"list","v":[["i",1],["i",1]],"n":2}],"calls":[{"id":0,"p":null,"name":"maxArea","args":"height=[1, 1]","s":0,"e":10,"ret":"1"}],"truncated":false,"error":null,"input":{"height":[1,1]},"label":"two walls","expected":1,"answer":1,"passed":true}],"hints":{"pointers":{"height":["l","r"]},"indexUses":{"height":["l","r"]},"defaultPointers":["i","j","k","l","r","left","right","lo","hi","low","high","mid","start","end","slow","fast","write","read","idx","pos","cur_idx","p","p1","p2","zero","two","top","bottom"],"gridPointers":[["i","j"],["r","c"],["row","col"],["x","y"],["nr","nc"]],"heaps":[],"grids":[],"hidden":[]}}</script>
+</main>
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog" class="settings-form">
+    <h2 id="settings-title">Comfort settings</h2>
+    <fieldset>
+      <legend>Colour scheme</legend>
+      <label><input type="radio" name="scheme" value="light dark"> Follow my device</label>
+      <label><input type="radio" name="scheme" value="light"> Light</label>
+      <label><input type="radio" name="scheme" value="dark"> Dark</label>
+    </fieldset>
+    <fieldset>
+      <legend>Reading</legend>
+      <label><input type="checkbox" name="bigtext"> Bigger text</label>
+      <label><input type="checkbox" name="spacing"> Extra line and letter spacing</label>
+      <label><input type="checkbox" name="calm"> Calm colours (fewer highlights)</label>
+    </fieldset>
+    <fieldset>
+      <legend>Focus timer length</legend>
+      <label for="timer-minutes">Minutes per focus block</label>
+      <input type="number" id="timer-minutes" name="timer" min="5" max="50" step="5" value="15">
+    </fieldset>
+    <button value="close">Done</button>
+  </form>
+</dialog>
+<footer class="site-footer"><p>AlgoFocus · LeetCode Hot 100, one calm step at a time. Problems © LeetCode; solutions and explanations are original.</p></footer>
+</body>
+</html>

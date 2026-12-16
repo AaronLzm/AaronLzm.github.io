@@ -247,6 +247,9 @@ export default hopeTheme({
           "**/*.ttf",
           "**/books_pdf/**",
           "**/*.pdf",
+          // Self-contained apps under /lab/ ship their own assets; don't precache them for
+          // every blog visitor.
+          "lab/**",
         ],
         runtimeCaching: [
           {
