@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("algofocus:color-scheme")??"light dark";for(const[k,v]of Object.entries(JSON.parse(localStorage.getItem("algofocus:prefs")??"{}")))document.documentElement.dataset[k]=v}catch{}</script>
+<title>How to use · AlgoFocus</title>
+<meta name="description" content="LeetCode Hot 100, one calm step at a time.">
+<link rel="stylesheet" href="static/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%232f5fb3' stroke-width='2.5'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%232f5fb3'/%3E%3C/svg%3E">
+<script type="module" src="static/prefs.js"></script>
+
+</head>
+<body>
+<a class="skip-link visually-hidden" href="#content">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">◎</span> AlgoFocus</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="index.html">All problems</a></li>
+      <li><a href="guide.html">How to use</a></li>
+      <li><a href="/">← Aaron&#x27;s blog</a></li>
+    </ul>
+  </nav>
+  <button type="button" class="ghost" id="open-settings" aria-haspopup="dialog">⚙ Settings</button>
+</header>
+<main id="content" class="guide">
+  <h1>How to use AlgoFocus</h1>
+  <ol class="cards">
+    <li class="card"><h2><span class="card-step" aria-hidden="true">1</span> Pick one problem</h2>
+      <p class="big">Press <strong>Start where I left off</strong> on the home page. You never have to choose from 100 things.</p></li>
+    <li class="card"><h2><span class="card-step" aria-hidden="true">2</span> Read three short cards</h2>
+      <p class="big">The <strong>goal</strong>, the <strong>key idea</strong> and a <strong>plan</strong> of at most five steps. Tick the plan steps as they click.</p></li>
+    <li class="card"><h2><span class="card-step" aria-hidden="true">3</span> Step through the code</h2>
+      <p class="big">Press <kbd>→</kbd>. The highlighted line is the one <em>about to run</em>. “What just happened” tells you, in plain words, what the previous line changed. Anything that changed glows in the Data panel.</p></li>
+    <li class="card"><h2><span class="card-step" aria-hidden="true">4</span> Predict, then check</h2>
+      <p class="big">Turn on <strong>🤔 Predict mode</strong>. At every <code>if</code> and loop you guess what happens before the code moves. Guessing (even wrong!) makes it stick.</p></li>
+    <li class="card"><h2><span class="card-step" aria-hidden="true">5</span> Take breaks on purpose</h2>
+      <p class="big">The <strong>⏱ focus timer</strong> gives you a short block (15 minutes by default) and then tells you to rest. <strong>🎯 Focus mode</strong> hides everything except the code and the data.</p></li>
+  </ol>
+  <section class="card">
+    <h2>Reading the pictures</h2>
+    <ul class="legend">
+      <li><span class="cell demo">7</span> an array cell, with its index underneath</li>
+      <li><span class="ptr demo">▲ i</span> a pointer: an integer variable used as an index</li>
+      <li><span class="node demo">3</span>→ a linked-list node and its <code>next</code> arrow</li>
+      <li><span class="cell demo changed">5</span> glowing = changed by the line that just ran</li>
+      <li><span class="tag demo">cur</span> a variable label stuck on a node it refers to</li>
+    </ul>
+    <p>Settings (top right) let you choose dark mode, bigger text, extra spacing and calmer colours.</p>
+  </section>
+</main>
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog" class="settings-form">
+    <h2 id="settings-title">Comfort settings</h2>
+    <fieldset>
+      <legend>Colour scheme</legend>
+      <label><input type="radio" name="scheme" value="light dark"> Follow my device</label>
+      <label><input type="radio" name="scheme" value="light"> Light</label>
+      <label><input type="radio" name="scheme" value="dark"> Dark</label>
+    </fieldset>
+    <fieldset>
+      <legend>Reading</legend>
+      <label><input type="checkbox" name="bigtext"> Bigger text</label>
+      <label><input type="checkbox" name="spacing"> Extra line and letter spacing</label>
+      <label><input type="checkbox" name="calm"> Calm colours (fewer highlights)</label>
+    </fieldset>
+    <fieldset>
+      <legend>Focus timer length</legend>
+      <label for="timer-minutes">Minutes per focus block</label>
+      <input type="number" id="timer-minutes" name="timer" min="5" max="50" step="5" value="15">
+    </fieldset>
+    <button value="close">Done</button>
+  </form>
+</dialog>
+<footer class="site-footer"><p>AlgoFocus · LeetCode Hot 100, one calm step at a time. Problems © LeetCode; solutions and explanations are original.</p></footer>
+</body>
+</html>

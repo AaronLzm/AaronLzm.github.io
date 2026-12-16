@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("algofocus:color-scheme")??"light dark";for(const[k,v]of Object.entries(JSON.parse(localStorage.getItem("algofocus:prefs")??"{}")))document.documentElement.dataset[k]=v}catch{}</script>
+<title>#138 Copy List with Random Pointer · AlgoFocus</title>
+<meta name="description" content="Step-by-step visual walkthrough of LeetCode 138: Copy List with Random Pointer.">
+<link rel="stylesheet" href="../static/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='none' stroke='%232f5fb3' stroke-width='2.5'/%3E%3Ccircle cx='8' cy='8' r='2' fill='%232f5fb3'/%3E%3C/svg%3E">
+<script type="module" src="../static/prefs.js"></script>
+<script type="module" src="../static/viz.js"></script>
+</head>
+<body>
+<a class="skip-link visually-hidden" href="#content">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">◎</span> AlgoFocus</a>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="../index.html">All problems</a></li>
+      <li><a href="../guide.html">How to use</a></li>
+      <li><a href="/">← Aaron&#x27;s blog</a></li>
+    </ul>
+  </nav>
+  <button type="button" class="ghost" id="open-settings" aria-haspopup="dialog">⚙ Settings</button>
+</header>
+<main id="content" class="problem" data-number="138">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../index.html">All problems</a> › <a href="../index.html#linked-list">Linked List</a>
+  </nav>
+  <header class="problem-head">
+    <h1><span class="num">#138</span> Copy List with Random Pointer</h1>
+    <div class="head-meta">
+      <span class="pill pill-medium">Medium</span>
+      <a class="leetcode" href="https://leetcode.com/problems/copy-list-with-random-pointer/" target="_blank" rel="noopener">Open on LeetCode ↗</a>
+      <button type="button" class="ghost" id="focus-toggle" aria-pressed="false">🎯 Focus mode</button>
+      <button type="button" class="ghost" id="timer-toggle">⏱ Start focus timer</button>
+      <span id="timer-display" class="timer" role="timer" aria-live="off" hidden></span>
+    </div>
+  </header>
+
+  <ol class="cards" aria-label="Learn this problem in four short parts">
+    <li class="card card-goal">
+      <h2><span class="card-step" aria-hidden="true">1</span> The goal</h2>
+      <p class="big">Build a deep copy of a list whose nodes also have a <code>random</code> arrow to any node (or <code>None</code>).</p>
+    </li>
+    <li class="card card-insight">
+      <h2><span class="card-step" aria-hidden="true">2</span> The key idea</h2>
+      <p class="big">A <code>random</code> arrow may point to a node you haven&#x27;t copied yet. So first copy every node into a dict <code>old → new</code>, then wire the arrows using that dict.</p>
+      <p class="analogy"><span aria-hidden="true">🧩</span> <strong>Picture it:</strong> Like copying a class seating chart: first give every student a twin, then tell each twin &#x27;your friend is my friend&#x27;s twin&#x27;.</p>
+    </li>
+    <li class="card card-plan">
+      <h2><span class="card-step" aria-hidden="true">3</span> The plan</h2>
+      <ol class="plan"><li><label><input type="checkbox" class="plan-check"> <span>Pass 1: for each node, create its copy and store <code>old_to_new[node] = copy</code>.</span></label></li><li><label><input type="checkbox" class="plan-check"> <span>Pass 2: set <code>clone.next</code> and <code>clone.random</code> to the *copies* of the targets.</span></label></li><li><label><input type="checkbox" class="plan-check"> <span>Return the copy of <code>head</code>.</span></label></li></ol>
+      <p class="muted small">Tick each step once it makes sense. No rush.</p>
+    </li>
+  </ol>
+
+  <section class="viz" aria-labelledby="viz-title">
+    <div class="viz-head">
+      <h2 id="viz-title"><span class="card-step" aria-hidden="true">4</span> Watch it run</h2>
+      <div class="example-tabs" role="group" aria-label="Choose an example"><button type="button" class="example-tab" data-index="0" aria-pressed="true">Example 1: five nodes</button></div>
+    </div>
+    <div class="io-summary" id="io-summary"></div>
+    <div class="controls" role="group" aria-label="Playback">
+      <button type="button" id="btn-first" title="First step (Home)" aria-label="First step">⏮</button>
+      <button type="button" id="btn-prev" title="Previous step (←)" aria-label="Previous step">◀ Back</button>
+      <button type="button" id="btn-play" class="primary" title="Play or pause (Space)">▶ Play</button>
+      <button type="button" id="btn-next" class="primary" title="Next step (→)" aria-label="Next step">Next ▶</button>
+      <button type="button" id="btn-last" title="Last step (End)" aria-label="Last step">⏭</button>
+      <span class="step-count" id="step-count" aria-live="off">Step 1 / 1</span>
+      <span class="call-jumps" id="call-jumps" hidden>
+        <button type="button" id="btn-over" title="Skip over the call about to start (Shift+→)">↷ Skip this call</button>
+        <button type="button" id="btn-out" title="Run until the current function returns (Shift+↑)">⤴ Finish this call</button>
+      </span>
+      <label class="speed"><span>Speed</span> <input type="range" id="speed" min="1" max="5" step="1" value="2" aria-valuetext="slow"></label>
+      <label class="quiz-toggle"><input type="checkbox" id="quiz-mode"> 🤔 Predict mode</label>
+    </div>
+    <label class="visually-hidden" for="scrubber">Jump to step</label>
+    <input type="range" id="scrubber" class="scrubber" min="0" max="0" value="0">
+    <div class="viz-grid">
+      <div class="viz-col">
+      <section class="panel panel-code" aria-labelledby="code-title">
+        <h3 id="code-title">Code <span class="muted small">(the line about to run is highlighted)</span></h3>
+        <ol class="code" id="code"><li data-line="1"><span class="ln" aria-hidden="true">1</span><span class="src"><span class="k">class</span> <span class="d">Solution</span>:</span></li><li data-line="2"><span class="ln" aria-hidden="true">2</span><span class="src">    <span class="k">def</span> <span class="d">copyRandomList</span>(<span class="sf">self</span>, head: Node | <span class="k">None</span>) -&gt; Node | <span class="k">None</span>:</span></li><li data-line="3"><span class="ln" aria-hidden="true">3</span><span class="src">        <span class="c"># old_to_new: original node → its brand-new copy</span></span></li><li data-line="4"><span class="ln" aria-hidden="true">4</span><span class="src">        old_to_new = {}</span></li><li data-line="5"><span class="ln" aria-hidden="true">5</span><span class="src">        <span class="c"># pass 1: make a copy of every node (no arrows yet)</span></span></li><li data-line="6"><span class="ln" aria-hidden="true">6</span><span class="src">        cur = head</span></li><li data-line="7"><span class="ln" aria-hidden="true">7</span><span class="src">        <span class="k">while</span> cur:</span></li><li data-line="8"><span class="ln" aria-hidden="true">8</span><span class="src">            old_to_new[cur] = Node(cur.val)</span></li><li data-line="9"><span class="ln" aria-hidden="true">9</span><span class="src">            cur = cur.<span class="b">next</span></span></li><li data-line="10"><span class="ln" aria-hidden="true">10</span><span class="src">        <span class="c"># pass 2: wire each copy's arrows to the *copies* of the targets</span></span></li><li data-line="11"><span class="ln" aria-hidden="true">11</span><span class="src">        cur = head</span></li><li data-line="12"><span class="ln" aria-hidden="true">12</span><span class="src">        <span class="k">while</span> cur:</span></li><li data-line="13"><span class="ln" aria-hidden="true">13</span><span class="src">            clone = old_to_new[cur]</span></li><li data-line="14"><span class="ln" aria-hidden="true">14</span><span class="src">            <span class="c"># `.get(None)` gives None, so an arrow to nothing stays an arrow to nothing</span></span></li><li data-line="15"><span class="ln" aria-hidden="true">15</span><span class="src">            clone.<span class="b">next</span> = old_to_new.get(cur.<span class="b">next</span>)</span></li><li data-line="16"><span class="ln" aria-hidden="true">16</span><span class="src">            clone.random = old_to_new.get(cur.random)</span></li><li data-line="17"><span class="ln" aria-hidden="true">17</span><span class="src">            cur = cur.<span class="b">next</span></span></li><li data-line="18"><span class="ln" aria-hidden="true">18</span><span class="src">        <span class="k">return</span> old_to_new.get(head)</span></li></ol>
+      </section>
+      <section class="panel panel-stack" aria-labelledby="stack-title">
+        <h3 id="stack-title">Call stack <span class="muted small">(newest on top)</span></h3>
+        <ol id="stack" class="stack" reversed></ol>
+        <details id="calltree-wrap" class="calltree-wrap" hidden>
+          <summary>Recursion tree</summary>
+          <div id="calltree" class="calltree"></div>
+        </details>
+      </section>
+      </div>
+      <div class="viz-col">
+      <section class="panel panel-story" aria-labelledby="story-title">
+        <h3 id="story-title">What just happened</h3>
+        <div id="why" class="why" hidden></div>
+        <ul id="story" class="story"></ul>
+        <div id="quiz" class="quiz" hidden></div>
+        <p id="announcer" class="visually-hidden" aria-live="polite"></p>
+      </section>
+      <section class="panel panel-data" aria-labelledby="data-title">
+        <h3 id="data-title">Data <span class="muted small">(changes glow)</span></h3>
+        <div id="data" class="data"></div>
+      </section>
+      </div>
+    </div>
+    <p class="keys muted small">Keys: <kbd>→</kbd> next · <kbd>←</kbd> back · <kbd>Space</kbd> play/pause · <kbd>Home</kbd>/<kbd>End</kbd> jump · <kbd>Shift</kbd>+<kbd>→</kbd> skip a call · <kbd>Shift</kbd>+<kbd>↑</kbd> finish a call · <kbd>F</kbd> focus mode</p>
+  </section>
+
+  <section class="card wrap-up" aria-labelledby="wrap-title">
+    <h2 id="wrap-title"><span class="card-step" aria-hidden="true">5</span> Wrap-up</h2>
+    <dl class="complexity">
+      <div><dt>⏱ Time</dt><dd>O(n) — two passes, each dict lookup is O(1).</dd></div>
+      <div><dt>📦 Space</dt><dd>O(n) — the dict holds one entry per node.</dd></div>
+    </dl>
+    <h3>Watch out for</h3>
+    <ul class="pitfalls"><li>Pointing a copy&#x27;s <code>random</code> at an *original* node makes a shallow copy, not a deep one.</li><li><code>random</code> can be <code>None</code>; <code>.get(None)</code> keeps it <code>None</code> safely.</li></ul>
+    <div class="done-row">
+      <button type="button" class="button primary" id="mark-done" aria-pressed="false">✓ I understand this one</button>
+      <span id="done-status" class="muted" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="Previous and next problem"><a rel="prev" href="0025-reverse-nodes-in-k-group.html">← #25 Reverse Nodes in k-Group</a><a rel="next" href="0148-sort-list.html">#148 Sort List →</a></nav>
+  <script type="application/json" id="problem-data">{"number":138,"title":"Copy List with Random Pointer","design":false,"examples":[{"steps":[{"ev":"call","line":2,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":2,"vars":[["head",["r",1]]]}],"heap":[[1,0],[2,1],[3,2],[4,3],[5,4]],"msg":["Start: call `copyRandomList(head=node(7))`."]},{"ev":"line","line":4,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":4,"vars":[["head",["r",1]]]}],"heap":[[1,0],[2,1],[3,2],[4,3],[5,4]],"msg":[],"ran":2,"why":"old_to_new: original node → its brand-new copy"},{"ev":"line","line":6,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":6,"vars":[["head",["r",1]],["old_to_new",["r",6]]]}],"heap":[[1,0],[6,5],[2,1],[3,2],[4,3],[5,4]],"msg":["Changed: new variable `old_to_new` = {}"],"ran":4,"why":"pass 1: make a copy of every node (no arrows yet)"},{"ev":"line","line":7,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":7,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",1]]]}],"heap":[[1,0],[6,5],[2,1],[3,2],[4,3],[5,4]],"msg":["Changed: new variable `cur` = node(7)"],"ran":6,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":8,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",1]]]}],"heap":[[1,0],[6,5],[2,1],[3,2],[4,3],[5,4]],"msg":["The `while` condition is still True → run the loop body (round 1)."],"ran":7},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":9,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",1]]]}],"heap":[[1,0],[6,6],[2,1],[7,7],[3,2],[4,3],[5,4]],"msg":["Changed: `old_to_new[node(7) «head»]` = node(7) (new key)"],"ran":8},{"ev":"line","line":7,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":7,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",2]]]}],"heap":[[1,0],[6,6],[2,1],[7,7],[3,2],[4,3],[5,4]],"msg":["Back to the top of the `while` loop on line 7.","Changed: `cur` now refers to node(13)"],"ran":9,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":8,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",2]]]}],"heap":[[1,0],[6,6],[2,1],[7,7],[3,2],[4,3],[5,4]],"msg":["The `while` condition is still True → run the loop body (round 2)."],"ran":7},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":9,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",2]]]}],"heap":[[1,0],[6,8],[2,1],[7,7],[8,9],[3,2],[4,3],[5,4]],"msg":["Changed: `old_to_new[node(13) «cur»]` = node(13) (new key)"],"ran":8},{"ev":"line","line":7,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":7,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",3]]]}],"heap":[[1,0],[6,8],[3,2],[2,1],[7,7],[8,9],[4,3],[5,4]],"msg":["Back to the top of the `while` loop on line 7.","Changed: `cur` now refers to node(11)"],"ran":9,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":8,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",3]]]}],"heap":[[1,0],[6,8],[3,2],[2,1],[7,7],[8,9],[4,3],[5,4]],"msg":["The `while` condition is still True → run the loop body (round 3)."],"ran":7},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":9,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",3]]]}],"heap":[[1,0],[6,10],[3,2],[2,1],[7,7],[8,9],[9,11],[4,3],[5,4]],"msg":["Changed: `old_to_new[node(11) «cur»]` = node(11) (new key)"],"ran":8},{"ev":"line","line":7,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":7,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",4]]]}],"heap":[[1,0],[6,10],[4,3],[2,1],[7,7],[8,9],[3,2],[9,11],[5,4]],"msg":["Back to the top of the `while` loop on line 7.","Changed: `cur` now refers to node(10)"],"ran":9,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":8,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",4]]]}],"heap":[[1,0],[6,10],[4,3],[2,1],[7,7],[8,9],[3,2],[9,11],[5,4]],"msg":["The `while` condition is still True → run the loop body (round 4)."],"ran":7},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":9,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",4]]]}],"heap":[[1,0],[6,12],[4,3],[2,1],[7,7],[8,9],[3,2],[9,11],[10,13],[5,4]],"msg":["Changed: `old_to_new[node(10) «cur»]` = node(10) (new key)"],"ran":8},{"ev":"line","line":7,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":7,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",5]]]}],"heap":[[1,0],[6,12],[5,4],[2,1],[7,7],[8,9],[3,2],[9,11],[4,3],[10,13]],"msg":["Back to the top of the `while` loop on line 7.","Changed: `cur` now refers to node(1)"],"ran":9,"br":{"kind":"while","taken":true}},{"ev":"line","line":8,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":8,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",5]]]}],"heap":[[1,0],[6,12],[5,4],[2,1],[7,7],[8,9],[3,2],[9,11],[4,3],[10,13]],"msg":["The `while` condition is still True → run the loop body (round 5)."],"ran":7},{"ev":"line","line":9,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":9,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",5]]]}],"heap":[[1,0],[6,14],[5,4],[2,1],[7,7],[8,9],[3,2],[9,11],[4,3],[10,13],[11,15]],"msg":["Changed: `old_to_new[node(1) «cur»]` = node(1) (new key)"],"ran":8},{"ev":"line","line":7,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":7,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["n"]]]}],"heap":[[1,0],[6,14],[2,1],[7,7],[8,9],[3,2],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":["Back to the top of the `while` loop on line 7.","Changed: `cur`: node(1) → None"],"ran":9,"br":{"kind":"while","taken":false}},{"ev":"line","line":11,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":11,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["n"]]]}],"heap":[[1,0],[6,14],[2,1],[7,7],[8,9],[3,2],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":["The `while` condition is False → the loop ends."],"ran":7,"why":"pass 2: wire each copy's arrows to the *copies* of the targets"},{"ev":"line","line":12,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":12,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",1]]]}],"heap":[[1,0],[6,14],[2,1],[7,7],[8,9],[3,2],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":["Changed: `cur`: None → node(7)"],"ran":11,"br":{"kind":"while","taken":true}},{"ev":"line","line":13,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":13,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",1]]]}],"heap":[[1,0],[6,14],[2,1],[7,7],[8,9],[3,2],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":["The `while` condition is still True → run the loop body (round 1)."],"ran":12},{"ev":"line","line":15,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":15,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",1]],["clone",["r",7]]]}],"heap":[[1,0],[6,14],[7,7],[2,1],[8,9],[3,2],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":["Changed: new variable `clone` = node(7)"],"ran":13,"why":"`.get(None)` gives None, so an arrow to nothing stays an arrow to nothing"},{"ev":"line","line":16,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":16,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",1]],["clone",["r",7]]]}],"heap":[[1,0],[6,14],[7,16],[2,1],[8,9],[3,2],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":["Changed: `clone.next` now points to node(13) (was None)"],"ran":15},{"ev":"line","line":17,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":17,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",1]],["clone",["r",7]]]}],"heap":[[1,0],[6,14],[7,16],[2,1],[8,9],[3,2],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":[],"ran":16},{"ev":"line","line":12,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":12,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",2]],["clone",["r",7]]]}],"heap":[[1,0],[6,14],[2,1],[7,16],[8,9],[3,2],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":["Back to the top of the `while` loop on line 12.","Changed: `cur` now refers to node(13)"],"ran":17,"br":{"kind":"while","taken":true}},{"ev":"line","line":13,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":13,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",2]],["clone",["r",7]]]}],"heap":[[1,0],[6,14],[2,1],[7,16],[8,9],[3,2],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":["The `while` condition is still True → run the loop body (round 2)."],"ran":12},{"ev":"line","line":15,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":15,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",2]],["clone",["r",8]]]}],"heap":[[1,0],[6,14],[2,1],[8,9],[7,16],[3,2],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":["Changed: `clone` now refers to node(13)"],"ran":13,"why":"`.get(None)` gives None, so an arrow to nothing stays an arrow to nothing","wr":1},{"ev":"line","line":16,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":16,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",2]],["clone",["r",8]]]}],"heap":[[1,0],[6,14],[2,1],[8,17],[7,16],[3,2],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":["Changed: `clone.next` now points to node(11) (was None)"],"ran":15},{"ev":"line","line":17,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":17,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",2]],["clone",["r",8]]]}],"heap":[[1,0],[6,14],[2,1],[8,18],[7,16],[3,2],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":["Changed: `clone.random` now points to node(7) (was None)"],"ran":16},{"ev":"line","line":12,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":12,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",3]],["clone",["r",8]]]}],"heap":[[1,0],[6,14],[3,2],[8,18],[2,1],[7,16],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":["Back to the top of the `while` loop on line 12.","Changed: `cur` now refers to node(11)"],"ran":17,"br":{"kind":"while","taken":true}},{"ev":"line","line":13,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":13,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",3]],["clone",["r",8]]]}],"heap":[[1,0],[6,14],[3,2],[8,18],[2,1],[7,16],[9,11],[4,3],[10,13],[5,4],[11,15]],"msg":["The `while` condition is still True → run the loop body (round 3)."],"ran":12},{"ev":"line","line":15,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":15,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",3]],["clone",["r",9]]]}],"heap":[[1,0],[6,14],[3,2],[9,11],[2,1],[7,16],[8,18],[4,3],[10,13],[5,4],[11,15]],"msg":["Changed: `clone` now refers to node(11)"],"ran":13,"why":"`.get(None)` gives None, so an arrow to nothing stays an arrow to nothing","wr":1},{"ev":"line","line":16,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":16,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",3]],["clone",["r",9]]]}],"heap":[[1,0],[6,14],[3,2],[9,19],[2,1],[7,16],[8,18],[4,3],[10,13],[5,4],[11,15]],"msg":["Changed: `clone.next` now points to node(10) (was None)"],"ran":15},{"ev":"line","line":17,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":17,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",3]],["clone",["r",9]]]}],"heap":[[1,0],[6,14],[3,2],[9,20],[2,1],[7,16],[8,18],[4,3],[10,13],[5,4],[11,15]],"msg":["Changed: `clone.random` now points to node(1) (was None)"],"ran":16},{"ev":"line","line":12,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":12,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",4]],["clone",["r",9]]]}],"heap":[[1,0],[6,14],[4,3],[9,20],[2,1],[7,16],[8,18],[3,2],[10,13],[5,4],[11,15]],"msg":["Back to the top of the `while` loop on line 12.","Changed: `cur` now refers to node(10)"],"ran":17,"br":{"kind":"while","taken":true}},{"ev":"line","line":13,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":13,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",4]],["clone",["r",9]]]}],"heap":[[1,0],[6,14],[4,3],[9,20],[2,1],[7,16],[8,18],[3,2],[10,13],[5,4],[11,15]],"msg":["The `while` condition is still True → run the loop body (round 4)."],"ran":12},{"ev":"line","line":15,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":15,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",4]],["clone",["r",10]]]}],"heap":[[1,0],[6,14],[4,3],[10,13],[2,1],[7,16],[8,18],[3,2],[9,20],[5,4],[11,15]],"msg":["Changed: `clone` now refers to node(10)"],"ran":13,"why":"`.get(None)` gives None, so an arrow to nothing stays an arrow to nothing","wr":1},{"ev":"line","line":16,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":16,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",4]],["clone",["r",10]]]}],"heap":[[1,0],[6,14],[4,3],[10,21],[2,1],[7,16],[8,18],[3,2],[9,20],[5,4],[11,15]],"msg":["Changed: `clone.next` now points to node(1) (was None)"],"ran":15},{"ev":"line","line":17,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":17,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",4]],["clone",["r",10]]]}],"heap":[[1,0],[6,14],[4,3],[10,22],[2,1],[7,16],[8,18],[3,2],[9,20],[5,4],[11,15]],"msg":["Changed: `clone.random` now points to node(11) (was None)"],"ran":16},{"ev":"line","line":12,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":12,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",5]],["clone",["r",10]]]}],"heap":[[1,0],[6,14],[5,4],[10,22],[2,1],[7,16],[8,18],[3,2],[9,20],[4,3],[11,15]],"msg":["Back to the top of the `while` loop on line 12.","Changed: `cur` now refers to node(1)"],"ran":17,"br":{"kind":"while","taken":true}},{"ev":"line","line":13,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":13,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",5]],["clone",["r",10]]]}],"heap":[[1,0],[6,14],[5,4],[10,22],[2,1],[7,16],[8,18],[3,2],[9,20],[4,3],[11,15]],"msg":["The `while` condition is still True → run the loop body (round 5)."],"ran":12},{"ev":"line","line":15,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":15,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",5]],["clone",["r",11]]]}],"heap":[[1,0],[6,14],[5,4],[11,15],[2,1],[7,16],[8,18],[3,2],[9,20],[4,3],[10,22]],"msg":["Changed: `clone` now refers to node(1)"],"ran":13,"why":"`.get(None)` gives None, so an arrow to nothing stays an arrow to nothing","wr":1},{"ev":"line","line":16,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":16,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",5]],["clone",["r",11]]]}],"heap":[[1,0],[6,14],[5,4],[11,15],[2,1],[7,16],[8,18],[3,2],[9,20],[4,3],[10,22]],"msg":[],"ran":15},{"ev":"line","line":17,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":17,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["r",5]],["clone",["r",11]]]}],"heap":[[1,0],[6,14],[5,4],[11,23],[2,1],[7,16],[8,18],[3,2],[9,20],[4,3],[10,22]],"msg":["Changed: `clone.random` now points to node(7) (was None)"],"ran":16},{"ev":"line","line":12,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":12,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["n"]],["clone",["r",11]]]}],"heap":[[1,0],[6,14],[11,23],[2,1],[7,16],[8,18],[3,2],[9,20],[4,3],[10,22],[5,4]],"msg":["Back to the top of the `while` loop on line 12.","Changed: `cur`: node(1) → None"],"ran":17,"br":{"kind":"while","taken":false}},{"ev":"line","line":18,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":18,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["n"]],["clone",["r",11]]]}],"heap":[[1,0],[6,14],[11,23],[2,1],[7,16],[8,18],[3,2],[9,20],[4,3],[10,22],[5,4]],"msg":["The `while` condition is False → the loop ends."],"ran":12},{"ev":"return","line":18,"frames":[{"id":1,"c":0,"name":"copyRandomList","line":18,"vars":[["head",["r",1]],["old_to_new",["r",6]],["cur",["n"]],["clone",["r",11]]]}],"heap":[[1,0],[6,14],[11,23],[2,1],[7,16],[8,18],[3,2],[9,20],[4,3],[10,22],[5,4]],"msg":["✅ Finished! `copyRandomList` returns `node(7)`."],"ran":18,"ret":["r",7]}],"objects":[{"k":"obj","cls":"RandomNode","f":[["val",["i",7]],["next",["r",2]],["random",["n"]]]},{"k":"obj","cls":"RandomNode","f":[["val",["i",13]],["next",["r",3]],["random",["r",1]]]},{"k":"obj","cls":"RandomNode","f":[["val",["i",11]],["next",["r",4]],["random",["r",5]]]},{"k":"obj","cls":"RandomNode","f":[["val",["i",10]],["next",["r",5]],["random",["r",3]]]},{"k":"obj","cls":"RandomNode","f":[["val",["i",1]],["next",["n"]],["random",["r",1]]]},{"k":"dict","v":[],"n":0},{"k":"dict","v":[[["r",1],["r",7]]],"n":1},{"k":"obj","cls":"RandomNode","f":[["val",["i",7]],["next",["n"]],["random",["n"]]]},{"k":"dict","v":[[["r",1],["r",7]],[["r",2],["r",8]]],"n":2},{"k":"obj","cls":"RandomNode","f":[["val",["i",13]],["next",["n"]],["random",["n"]]]},{"k":"dict","v":[[["r",1],["r",7]],[["r",2],["r",8]],[["r",3],["r",9]]],"n":3},{"k":"obj","cls":"RandomNode","f":[["val",["i",11]],["next",["n"]],["random",["n"]]]},{"k":"dict","v":[[["r",1],["r",7]],[["r",2],["r",8]],[["r",3],["r",9]],[["r",4],["r",10]]],"n":4},{"k":"obj","cls":"RandomNode","f":[["val",["i",10]],["next",["n"]],["random",["n"]]]},{"k":"dict","v":[[["r",1],["r",7]],[["r",2],["r",8]],[["r",3],["r",9]],[["r",4],["r",10]],[["r",5],["r",11]]],"n":5},{"k":"obj","cls":"RandomNode","f":[["val",["i",1]],["next",["n"]],["random",["n"]]]},{"k":"obj","cls":"RandomNode","f":[["val",["i",7]],["next",["r",8]],["random",["n"]]]},{"k":"obj","cls":"RandomNode","f":[["val",["i",13]],["next",["r",9]],["random",["n"]]]},{"k":"obj","cls":"RandomNode","f":[["val",["i",13]],["next",["r",9]],["random",["r",7]]]},{"k":"obj","cls":"RandomNode","f":[["val",["i",11]],["next",["r",10]],["random",["n"]]]},{"k":"obj","cls":"RandomNode","f":[["val",["i",11]],["next",["r",10]],["random",["r",11]]]},{"k":"obj","cls":"RandomNode","f":[["val",["i",10]],["next",["r",11]],["random",["n"]]]},{"k":"obj","cls":"RandomNode","f":[["val",["i",10]],["next",["r",11]],["random",["r",9]]]},{"k":"obj","cls":"RandomNode","f":[["val",["i",1]],["next",["n"]],["random",["r",7]]]}],"calls":[{"id":0,"p":null,"name":"copyRandomList","args":"head=node(7)","s":0,"e":47,"ret":"node(7)"}],"truncated":false,"error":null,"input":{"head":[[7,null],[13,0],[11,4],[10,2],[1,0]]},"label":"five nodes","expected":[[7,null],[13,0],[11,4],[10,2],[1,0]],"answer":[[7,null],[13,0],[11,4],[10,2],[1,0]],"passed":true}],"hints":{"pointers":{},"indexUses":{"old_to_new":["cur","head"]},"defaultPointers":["i","j","k","l","r","left","right","lo","hi","low","high","mid","start","end","slow","fast","write","read","idx","pos","cur_idx","p","p1","p2","zero","two","top","bottom"],"gridPointers":[["i","j"],["r","c"],["row","col"],["x","y"],["nr","nc"]],"heaps":[],"grids":[],"hidden":[]}}</script>
+</main>
+<dialog id="settings" aria-labelledby="settings-title">
+  <form method="dialog" class="settings-form">
+    <h2 id="settings-title">Comfort settings</h2>
+    <fieldset>
+      <legend>Colour scheme</legend>
+      <label><input type="radio" name="scheme" value="light dark"> Follow my device</label>
+      <label><input type="radio" name="scheme" value="light"> Light</label>
+      <label><input type="radio" name="scheme" value="dark"> Dark</label>
+    </fieldset>
+    <fieldset>
+      <legend>Reading</legend>
+      <label><input type="checkbox" name="bigtext"> Bigger text</label>
+      <label><input type="checkbox" name="spacing"> Extra line and letter spacing</label>
+      <label><input type="checkbox" name="calm"> Calm colours (fewer highlights)</label>
+    </fieldset>
+    <fieldset>
+      <legend>Focus timer length</legend>
+      <label for="timer-minutes">Minutes per focus block</label>
+      <input type="number" id="timer-minutes" name="timer" min="5" max="50" step="5" value="15">
+    </fieldset>
+    <button value="close">Done</button>
+  </form>
+</dialog>
+<footer class="site-footer"><p>AlgoFocus · LeetCode Hot 100, one calm step at a time. Problems © LeetCode; solutions and explanations are original.</p></footer>
+</body>
+</html>
